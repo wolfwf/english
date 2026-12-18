@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文经典短文精读 · 10 篇（手机单文件版）</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#22201d;
+    --ink-soft:#5c574f;
+    --line:#e6e1d8;
+    --brand:#1f5f56;
+    --brand-soft:#e8f1ee;
+    --accent:#b96a34;
+    --en-size:20px;
+    --cn-size:14.5px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-columns:288px 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- 侧栏 ---------- */
+  aside{
+    background:#1c2422;
+    color:#e9eee9;
+    padding:26px 18px 120px;
+    height:100vh;
+    position:sticky;top:0;
+    overflow-y:auto;
+  }
+  aside h1{font-size:17px;letter-spacing:.14em;margin:0 0 6px;font-weight:600;}
+  aside .sub{font-size:12px;color:#8fa39c;margin:0 0 22px;line-height:1.6;}
+  #toc{list-style:none;margin:0;padding:0;}
+  #toc li{
+    padding:10px 12px;border-radius:9px;cursor:pointer;margin-bottom:6px;
+    border:1px solid transparent;transition:.16s;
+  }
+  #toc li:hover{background:rgba(255,255,255,.06);}
+  #toc li.active{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);}
+  #toc .num{font-size:11px;color:#7f948d;letter-spacing:.1em;}
+  #toc .t{display:block;font-size:13.5px;line-height:1.45;margin-top:3px;color:#eef2ef;}
+
+  /* ---------- 主区 ---------- */
+  main{min-width:0;height:100vh;overflow-y:auto;}
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,244,239,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:12px 28px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  button{font-family:inherit;cursor:pointer;}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:9px;padding:8px 13px;font-size:13px;transition:.15s;
+  }
+  .btn:hover{border-color:#cfc8bc;background:#fdfcfa;}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;min-width:106px;font-weight:600;}
+  .btn.primary:hover{background:#19504a;}
+  .btn.icon{padding:8px 11px;font-size:14px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .spacer{flex:1;}
+  .field{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);}
+  select{
+    font-family:inherit;font-size:12.5px;padding:7px 8px;
+    border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:180px;
+  }
+  .hint{
+    margin:14px 28px 0;padding:10px 14px;border-radius:10px;
+    background:#fff6e6;border:1px solid #f0d9b0;color:#7a5520;font-size:12.5px;line-height:1.7;
+  }
+  .hint[hidden]{display:none;}
+
+  /* ---------- 文章 ---------- */
+  .wrap{max-width:800px;margin:0 auto;padding:34px 28px 140px;}
+  .kicker{font-size:11.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px;}
+  h2.en-title{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:31px;line-height:1.25;margin:0 0 8px;font-weight:600;letter-spacing:-.01em;
+  }
+  h2.cn-title{font-size:16px;color:var(--ink-soft);font-weight:500;margin:0 0 14px;}
+  .meta{font-size:12.5px;color:#8b8478;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .desc{
+    font-size:14px;line-height:1.85;color:var(--ink-soft);
+    border-left:3px solid var(--brand-soft);padding:2px 0 2px 14px;margin:0 0 30px;
+  }
+
+  .s{
+    display:grid;grid-template-columns:30px 1fr;gap:10px;
+    padding:11px 12px 11px 4px;border-radius:10px;
+    border-left:3px solid transparent;cursor:pointer;
+    transition:background .15s,border-color .15s;scroll-margin-top:130px;
+  }
+  .s:hover{background:#fffdf9;}
+  .s .n{font-size:11px;color:#c0b8aa;padding-top:9px;text-align:right;font-variant-numeric:tabular-nums;}
+  .s .en{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:var(--en-size);line-height:1.75;margin:0;letter-spacing:.005em;
+  }
+  .s .cn{font-size:var(--cn-size);line-height:1.8;color:var(--ink-soft);margin:6px 0 0;letter-spacing:.01em;}
+  .s.active{background:#fdf7e8;border-left-color:var(--accent);}
+  .s.active .n{color:var(--accent);}
+  body.hide-cn .cn{display:none;}
+
+  /* ---------- 单词 ---------- */
+  .vocab{margin-top:56px;border-top:1px solid var(--line);padding-top:26px;}
+  .vocab h3{font-size:15px;margin:0 0 4px;letter-spacing:.04em;}
+  .vocab .tip{font-size:12px;color:#918a7e;margin:0 0 18px;}
+  #words{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:9px;}
+  .word{
+    text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:.15s;
+  }
+  .word:hover{border-color:#cdc4b5;background:#fdfbf6;transform:translateY(-1px);}
+  .word .w{font-family:Georgia,serif;font-size:15.5px;color:#173b35;font-weight:600;}
+  .word .ipa{font-family:"Lucida Sans Unicode","Charis SIL","Segoe UI",Georgia,serif;font-size:13px;color:#7d7266;letter-spacing:0;line-height:1.55;}
+  .word .pos{font-size:11px;color:var(--accent);margin-right:4px;}
+  .word .cn{font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+
+  .foot{
+    margin-top:40px;font-size:12px;color:#a29a8d;line-height:1.8;
+    border-top:1px dashed var(--line);padding-top:16px;
+  }
+
+  /* ---------- 底部播放条 ---------- */
+  .playerbar{
+    position:fixed;left:288px;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:9px 28px;display:flex;align-items:center;gap:14px;
+  }
+  .playerbar[hidden]{display:none;}
+  .ptrack{flex:1;height:5px;background:#e8e3d9;border-radius:3px;cursor:pointer;position:relative;}
+  .pfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brand);border-radius:3px;}
+  .ptime{font-size:11.5px;color:#8b8478;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  @media (max-width:860px){
+    body{grid-template-columns:1fr;}
+    aside{height:auto;position:static;padding:14px 14px 10px;}
+    aside .sub{display:none;}
+    #toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+    #toc li{min-width:172px;flex:0 0 auto;margin:0;padding:8px 10px;}
+    main{height:auto;overflow:visible;}
+    .toolbar{position:static;padding:10px 14px;}
+    .wrap{padding:20px 16px 130px;}
+    h2.en-title{font-size:24px;}
+    .s{grid-template-columns:22px 1fr;}
+    .playerbar{left:0;padding:8px 14px;gap:10px;}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>ENGLISH READER</h1>
+  <p class="sub">10 篇英文经典<br>逐句中译 · 重点词汇 · 语音朗读</p>
+  <ul id="toc"></ul>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <button class="btn primary" id="playBtn">▶ 播放全篇</button>
+    <button class="btn icon" id="prevBtn" title="上一句 (←)">◀</button>
+    <button class="btn icon" id="nextBtn" title="下一句 (→)">▶</button>
+    <button class="btn" id="cnBtn">隐藏中文</button>
+    <button class="btn icon" id="fontMinus" title="缩小字号">A−</button>
+    <button class="btn icon" id="fontPlus" title="放大字号">A+</button>
+    <div class="spacer"></div>
+    <label class="field">语速
+      <select id="rateSel">
+        <option value="0.7">0.7× 慢</option>
+        <option value="0.85">0.85×</option>
+        <option value="1" selected>1.0× 正常</option>
+        <option value="1.15">1.15×</option>
+        <option value="1.3">1.3× 快</option>
+      </select>
+    </label>
+    <label class="field">音色
+      <select id="voiceSel"><option value="">默认</option></select>
+    </label>
+  </div>
+
+  <div class="hint" id="voiceHint" hidden></div>
+  <div class="wrap" id="wrap"></div>
+</main>
+
+<audio id="player" preload="metadata"></audio>
+<div class="playerbar" id="playerBar" hidden>
+  <span class="ptime" id="pcur">0:00</span>
+  <div class="ptrack" id="ptrack"><div class="pfill" id="pfill"></div></div>
+  <span class="ptime" id="pdur">0:00</span>
+</div>
+
+<script>
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "01",
+  title: "Pride and Prejudice — Chapter 1",
+  titleCn: "《傲慢与偏见》第一章",
+  author: "Jane Austen, 1813",
+  level: "经典小说 · 中高级",
+  desc: "奥斯汀用一句著名的反讽开篇，把婚姻、财产与乡绅阶层的日常写得锋利又幽默。",
+  sentences: [
+    ["It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+     "凡是有钱的单身汉，总想娶位太太，这已经成了一条举世公认的真理。"],
+    ["However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.",
+     "这样的单身汉，每逢新搬到一个地方，四邻八舍虽然完全不了解他的性情如何、见解如何，可是既然这条真理早已深入人心，人们便把他看作自己某个女儿理所应得的一笔财产。"],
+    ["\"My dear Mr. Bennet,\" said his lady to him one day, \"have you heard that Netherfield Park is let at last?\"",
+     "有一天，班纳特太太对丈夫说：“亲爱的，你听说尼日斐花园终于租出去了吗？”"],
+    ["Mr. Bennet replied that he had not.",
+     "班纳特先生回答说没有听说。"],
+    ["\"But it is,\" returned she; \"for Mrs. Long has just been here, and she told me all about it.\"",
+     "“可真的租出去了，”她答道，“朗太太刚来过，她把事情的来龙去脉都告诉我了。”"],
+    ["Mr. Bennet made no answer.",
+     "班纳特先生没有作声。"],
+    ["\"Do you not want to know who has taken it?\" cried his wife impatiently.",
+     "“你不想知道是谁租下的吗？”他太太不耐烦地嚷起来。"],
+    ["\"You want to tell me, and I have no objection to hearing it.\"",
+     "“既然你想说，我也不反对听听。”"],
+    ["This was invitation enough.",
+     "这话就足够把她的话匣子打开了。"],
+    ["\"Why, my dear, you must know, Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England.\"",
+     "“哎呀，亲爱的，你得知道，朗太太说租下尼日斐花园的是个从英格兰北部来的阔少爷。”"],
+    ["\"He came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately.\"",
+     "“他星期一是乘着一辆四马马车来看房子的，一看就喜欢得不得了，当场就和莫里斯先生谈妥了。”"],
+    ["\"He is to take possession before Michaelmas, and some of his servants are to be in the house by the end of next week.\"",
+     "“他要在米迦勒节前搬进来，他的一部分佣人下周末就得到位。”"],
+    ["\"What is his name?\"",
+     "“他叫什么名字？”"],
+    ["\"Bingley.\"",
+     "“宾利。”"],
+    ["\"Is he married or single?\"",
+     "“他结婚了还是单身？”"],
+    ["\"Oh! single, my dear, to be sure! A single man of large fortune; four or five thousand a year. What a fine thing for our girls!\"",
+     "“噢！当然是单身，亲爱的！一个有钱的单身汉，每年四五千镑的收入。这对咱们女儿们可是天大的好事！”"],
+    ["\"How so? how can it affect them?\"",
+     "“这话怎么讲？这跟她们有什么关系？”"],
+    ["\"My dear Mr. Bennet,\" replied his wife, \"how can you be so tiresome! You must know that I am thinking of his marrying one of them.\"",
+     "“亲爱的班纳特先生，”他太太答道，“你怎么这么叫人厌烦！你该明白，我是在盘算他娶咱们其中一个女儿。”"],
+    ["\"Is that his design in settling here?\"",
+     "“他搬到这儿来住，就是这个打算？”"],
+    ["\"Design! nonsense, how can you talk so!\"",
+     "“打算！胡说，你怎么能这么说话！”"],
+    ["\"But it is very likely that he may fall in love with one of them, and therefore you must visit him as soon as he comes.\"",
+     "“不过他很可能爱上她们中的一个，所以等他一搬来，你就得去拜访他。”"],
+    ["\"I see no occasion for that. You and the girls may go, or you may send them by themselves, which perhaps will be still better.\"",
+     "“我看没有这个必要。你和女儿们去好了，要不然让她们自己去，那也许更好。”"],
+    ["\"For as you are as handsome as any of them, Mr. Bingley might like you the best of the party.\"",
+     "“因为你跟她们任何一个一样漂亮，宾利先生说不定最中意你呢。”"],
+    ["\"My dear, you flatter me. I certainly have had my share of beauty, but I do not pretend to be any thing extraordinary now.\"",
+     "“亲爱的，你太抬举我了。我年轻时确实也有几分姿色，可如今我可不认为自己有什么出众之处。”"],
+    ["\"When a woman has five grown up daughters, she ought to give over thinking of her own beauty.\"",
+     "“一个女人有了五个成年的女儿，就不该再惦记自己的美貌了。”"],
+    ["\"In such cases, a woman has not often much beauty to think of.\"",
+     "“在那种情形下，女人往往也没什么美貌可惦记的了。”"],
+    ["\"But, my dear, you must indeed go and see Mr. Bingley when he comes into the neighbourhood.\"",
+     "“可是，亲爱的，等宾利先生搬到附近来，你务必去拜访他。”"],
+    ["\"It is more than I engage for, I assure you.\"",
+     "“老实跟你说，这我可不敢答应。”"],
+    ["\"But consider your daughters. Only think what an establishment it would be for one of them.\"",
+     "“你替女儿们想想。只想一想，这会给她们中的一个带来多好的归宿。”"],
+    ["\"Sir William and Lady Lucas are determined to go, merely on that account, for in general you know they visit no new comers.\"",
+     "“威廉·卢卡斯爵士夫妇就为这个缘故打定主意要去，你知道他们一般是不拜访新邻居的。”"],
+    ["\"Indeed you must go, for it will be impossible for us to visit him, if you do not.\"",
+     "“你真得去，你要是不去，我们可就没法去拜访他了。”"],
+    ["\"You are over scrupulous surely. I dare say Mr. Bingley will be very glad to see you.\"",
+     "“你未免太拘礼了。我敢说宾利先生会很高兴见到你的。”"],
+    ["\"I will send a few lines by you to assure him of my hearty consent to his marrying which ever he chuses of the girls; though I must throw in a good word for my little Lizzy.\"",
+     "“我托你带几句话去，向他表明我衷心同意他娶咱们哪一个女儿都行，不过我还是要替我那小丽萃说句好话。”"],
+    ["\"I desire you will do no such thing. Lizzy is not a bit better than the others.\"",
+     "“我希望你别干这种事。丽萃一点也不比别的女儿强。”"],
+    ["\"And I am sure she is not half so handsome as Jane, nor half so good humoured as Lydia. But you are always giving her the preference.\"",
+     "“我敢说她没有吉英一半漂亮，也没有丽迪雅一半好性情。可你总是偏袒她。”"],
+    ["\"They have none of them much to recommend them,\" replied he; \"they are all silly and ignorant like other girls; but Lizzy has something more of quickness than her sisters.\"",
+     "“她们个个都没什么可夸的，”他答道，“都跟别的姑娘一样傻气无知；不过丽萃比她几个姐妹机灵些。”"],
+    ["\"Mr. Bennet, how can you abuse your own children in such a way? You take delight in vexing me. You have no compassion on my poor nerves.\"",
+     "“班纳特先生，你怎么能这样糟蹋自己的孩子？你就爱惹我生气，一点都不同情我这可怜的神经。”"],
+    ["\"You mistake me, my dear. I have a high respect for your nerves. They are my old friends.\"",
+     "“你误会我了，亲爱的。我非常敬重你的神经，它们是我的老朋友了。”"],
+    ["\"I have heard you mention them with consideration these twenty years at least.\"",
+     "“至少这二十年来，我一直听你郑重其事地提起它们。”"],
+    ["\"Ah! you do not know what I suffer.\"",
+     "“唉！你根本不知道我受了多少罪。”"],
+    ["\"But I hope you will get over it, and live to see many young men of four thousand a year come into the neighbourhood.\"",
+     "“可我希望你熬得过去，活着看见许多年收入四千镑的年轻人搬到这附近来。”"],
+    ["\"It will be no use to us, if twenty such should come since you will not visit them.\"",
+     "“就算来二十个这样的人也没用，因为你不肯去拜访他们。”"],
+    ["\"Depend upon it, my dear, that when there are twenty, I will visit them all.\"",
+     "“放心吧，亲爱的，等来了二十个，我个个都去拜访。”"],
+    ["Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three and twenty years had been insufficient to make his wife understand his character.",
+     "班纳特先生真是个古怪的人：头脑机敏、爱说反话、不爱交际、又任性多变，二十三年的相处竟还不足以让他的太太弄懂他的性子。"]
+  ],
+  words: [
+    ["acknowledged", "adj.", "公认的；被普遍承认的"],
+    ["in possession of", "phr.", "拥有；占有"],
+    ["be in want of", "phr.", "需要；缺少（此处为反讽）"],
+    ["neighbourhood", "n.", "邻近地区；街区"],
+    ["rightful", "adj.", "合法的；理应享有的"],
+    ["let", "v.", "出租（房屋）"],
+    ["chaise and four", "n.", "四马轻便马车"],
+    ["take possession", "phr.", "入住；占有"],
+    ["Michaelmas", "n.", "米迦勒节（9月29日，英国传统结算日）"],
+    ["tiresome", "adj.", "令人厌烦的"],
+    ["design", "n.", "意图；打算"],
+    ["occasion", "n.", "必要；理由；场合"],
+    ["flatter", "v.", "奉承；使显得更美"],
+    ["give over", "phr.", "停止；放弃"],
+    ["engage for", "phr.", "承诺；担保"],
+    ["establishment", "n.", "（此处）安家立业、婚配归宿"],
+    ["scrupulous", "adj.", "拘泥细节的；过分谨慎的"],
+    ["hearty consent", "phr.", "衷心的同意"],
+    ["chuse", "v.", "choose 的古体拼写：选择"],
+    ["preference", "n.", "偏爱；优先"],
+    ["recommend", "v.", "使可取；值得推荐"],
+    ["quickness", "n.", "机敏；反应快"],
+    ["abuse", "v.", "辱骂；说坏话"],
+    ["vex", "v.", "使烦恼；惹恼"],
+    ["compassion", "n.", "同情；怜悯"],
+    ["nerves", "n.", "神经（此处指情绪、神经衰弱）"],
+    ["sarcastic", "adj.", "讽刺的；说反话的"],
+    ["reserve", "n.", "矜持；寡言"],
+    ["caprice", "n.", "反复无常；任性"],
+    ["insufficient", "adj.", "不足的；不够的"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "02",
+  title: "The Gift of the Magi",
+  titleCn: "《麦琪的礼物》",
+  author: "O. Henry, 1905",
+  level: "经典短篇 · 中级",
+  desc: "一对穷困的年轻夫妻在圣诞节为对方卖掉最珍贵的东西，欧·亨利式结尾的典范。",
+  sentences: [
+    ["One dollar and eighty-seven cents. That was all.",
+     "一元八角七分。全部的家当就这么多。"],
+    ["And sixty cents of it was in pennies.",
+     "而且其中有六角是零碎的铜板。"],
+    ["Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher.",
+     "这些铜板是她一分两分地省下来的，靠的是跟杂货商、菜贩和肉贩软磨硬泡地砍价。"],
+    ["Until one's cheeks burned with the silent imputation of parsimony that such close dealing implied.",
+     "砍到脸上发烫，仿佛人家无声地在指责她吝啬小气。"],
+    ["Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.",
+     "德拉数了三遍。一元八角七分。而第二天就是圣诞节了。"],
+    ["There was clearly nothing to do but flop down on the shabby little couch and howl. So Della did it.",
+     "显然除了扑倒在那张破旧的小沙发上痛哭一场，没有别的办法。德拉就哭了。"],
+    ["Which instigates the moral reflection that life is made up of sobs, sniffles, and smiles, with sniffles predominating.",
+     "这也引出一句人生哲理：生活是由哭泣、抽噎和微笑组成的，而抽噎占了大半。"],
+    ["While the mistress of the home is gradually subsiding from the first stage to the second, take a look at the home.",
+     "趁这位主妇渐渐从痛哭转为抽噎的当儿，我们来看看这个家。"],
+    ["A furnished flat at eight dollars per week.",
+     "一套带家具的公寓，每周租金八元。"],
+    ["It did not exactly beggar description, but it certainly had that word on the lookout for the mendicancy squad.",
+     "它还不至于寒酸到无法形容，但那副样子确实像随时等着救济队上门。"],
+    ["In the vestibule below was a letter-box into which no letter would go, and an electric button from which no mortal finger could coax a ring.",
+     "楼下门厅里有个信箱，却从来没有信投进去；有个电铃按钮，却没有哪个凡人的手指能按得它响一声。"],
+    ["Della finished her cry and attended to her cheeks with the powder rag.",
+     "德拉哭完了，用粉扑拾掇了一下脸颊。"],
+    ["She stood by the window and looked out dully at a gray cat walking a gray fence in a gray backyard.",
+     "她站在窗边，郁郁地望着灰蒙蒙的后院里一只灰猫在灰色的篱笆上走着。"],
+    ["Tomorrow would be Christmas Day, and she had only one dollar and eighty-seven cents with which to buy Jim a present.",
+     "明天就是圣诞节，而她只有一元八角七分钱，用它给吉姆买件礼物。"],
+    ["She had been saving every penny she could for months, with this result.",
+     "她几个月来能省的每一分钱都省下来了，结果就是这样。"],
+    ["Suddenly she whirled from the window and stood before the glass. Her eyes were shining brilliantly, but her face had lost its color within twenty seconds.",
+     "忽然她从窗前猛地转身，站到镜子前。她的眼睛闪亮得惊人，可二十秒钟之内脸色就白了。"],
+    ["Rapidly she pulled down her hair and let it fall to its full length.",
+     "她飞快地拆开头发，让它完全披散下来。"],
+    ["Now, there were two possessions of the James Dillingham Youngs in which they both took a mighty pride.",
+     "詹姆斯·迪林厄姆·杨夫妇有两样东西是他们俩都引以为豪的。"],
+    ["One was Jim's gold watch that had been his father's and his grandfather's. The other was Della's hair.",
+     "一样是吉姆的金表，是他父亲传下来、他祖父再传下来的。另一样是德拉的头发。"],
+    ["So now Della's beautiful hair fell about her, rippling and shining like a cascade of brown waters.",
+     "此刻德拉美丽的头发披散在身上，波浪起伏、闪闪发亮，宛如一道褐色的瀑布。"],
+    ["She donned her old brown jacket and her old brown hat, and she fluttered down the stairs.",
+     "她穿上那件旧棕色外套，戴上那顶旧棕色帽子，轻快地跑下楼去。"],
+    ["\"Will you buy my hair?\" asked Della.",
+     "“你买我的头发吗？”德拉问。"],
+    ["\"I buy hair,\" said Madame. \"Take yer hat off and let's have a sight at the looks of it.\"",
+     "“我收头发，”夫人说，“把帽子摘了，让我瞧瞧成色。”"],
+    ["Down rippled the brown cascade.",
+     "褐色的瀑布便倾泻而下。"],
+    ["\"Twenty dollars,\" said Madame, lifting the mass with a practised hand.",
+     "“二十元，”夫人说着，用熟练的手托起那团头发。"],
+    ["\"Give it to me quick,\" said Della.",
+     "“快把钱给我。”德拉说。"],
+    ["The next two hours tripped by on rosy wings.",
+     "接下来的两个小时像长了玫瑰色的翅膀，轻快地飞逝了。"],
+    ["She found it at last. It surely had been made for Jim and no one else.",
+     "她终于找到了。那东西简直就像是专门为吉姆、而非为别人打造的。"],
+    ["It was a platinum fob chain, simple and chaste in design.",
+     "那是一条白金表链，式样朴素而雅致。"],
+    ["At seven o'clock the coffee was made and the frying-pan was on the back of the stove, hot and ready to cook the chops.",
+     "七点钟，咖啡煮好了，煎锅放在炉子后部烧热，随时可以煎排骨。"],
+    ["Jim was never late.",
+     "吉姆从不晚归。"],
+    ["Della doubled the fob chain in her hand and sat on the corner of the table near the door that he always entered.",
+     "德拉把表链对折握在手里，坐在他总进门的那扇门旁桌角上。"],
+    ["Then she heard his step, and she turned white for just a moment.",
+     "随后她听见了他的脚步声，一时脸色发白。"],
+    ["Jim stopped inside the door, as immovable as a setter at the scent of quail.",
+     "吉姆在门内站住了，一动不动，像一只嗅到鹌鹑气味的猎犬。"],
+    ["His eyes were fixed upon Della, and there was an expression in them that she could not read, and it terrified her.",
+     "他的眼睛紧盯着德拉，那神情她读不懂，这让她害怕。"],
+    ["\"Jim, darling,\" she cried, \"don't look at me that way. I had my hair cut off and sold it because I couldn't have lived through Christmas without giving you a present.\"",
+     "“吉姆，亲爱的，”她喊道，“别那样看着我。我把头发剪掉卖了，因为不送你一件礼物，我没法过这个圣诞节。”"],
+    ["\"You've cut off your hair?\" asked Jim, laboriously, as if he had not arrived at that patent fact yet even after the hardest mental labor.",
+     "“你把头发剪了？”吉姆费力地问，似乎即使绞尽脑汁也还没弄明白这个显而易见的事实。"],
+    ["\"Cut it off and sold it,\" said Della.",
+     "“剪了，也卖了。”德拉说。"],
+    ["Then Della leaped up like a little singed cat and cried, \"Oh, oh!\" Jim had not yet seen his beautiful present.",
+     "接着德拉像一只被烫到的小猫似的跳起来喊道：“噢，噢！”吉姆还没看见他那份漂亮的礼物。"],
+    ["She held it out to him eagerly upon her open palm.",
+     "她急切地摊开手掌递给他。"],
+    ["\"Isn't it a dandy, Jim? Give me your watch. I want to see how it looks on it.\"",
+     "“吉姆，这表链棒不棒？把你的表给我，我要看看配上去是什么样子。”"],
+    ["Instead of obeying, Jim tumbled down on the couch and put his hands under the back of his head and smiled.",
+     "吉姆没有照办，而是倒在沙发上，双手枕在脑后，笑了。"],
+    ["\"Dell,\" said he, \"let's put our Christmas presents away and keep 'em a while. They're too nice to use just at present.\"",
+     "“德拉，”他说，“咱们把圣诞礼物先收起来放一阵子吧。它们太好了，这会儿还用不上。”"],
+    ["\"I sold the watch to get the money to buy your combs. And now suppose you put the chops on.\"",
+     "“我卖了表，换钱给你买了梳子。现在你把排骨煎上吧。”"],
+    ["The magi, as you know, were wise men — wonderfully wise men — who brought gifts to the Babe in the manger.",
+     "众所周知，麦琪是智者——极有智慧的智者——他们给马槽里的圣婴带来了礼物。"],
+    ["They invented the art of giving Christmas presents.",
+     "他们发明了赠送圣诞礼物的艺术。"],
+    ["But in a last word to the wise of these days let it be said that of all who give gifts these two were the wisest.",
+     "但要对当今的聪明人说最后一句：在一切赠送礼物的人当中，这两个人是最聪明的。"],
+    ["Of all who give and receive gifts, such as they are wisest. Everywhere they are wisest. They are the magi.",
+     "在一切赠礼与受礼的人当中，像他们这样的人最聪明。无论在哪里，他们最聪明。他们就是麦琪。"]
+  ],
+  words: [
+    ["pennies", "n.", "便士；一分钱的铜板（penny 复数）"],
+    ["bulldoze", "v.", "（口语）强压；连哄带逼地砍价"],
+    ["imputation", "n.", "指责；归咎"],
+    ["parsimony", "n.", "吝啬；过度节俭"],
+    ["close dealing", "phr.", "斤斤计较的交易"],
+    ["flop down", "phr.", "重重地倒下"],
+    ["howl", "v.", "号哭；嚎啕"],
+    ["instigate", "v.", "引发；激起"],
+    ["sniffle", "n./v.", "抽鼻子；抽噎"],
+    ["predominate", "v.", "占主导；居多"],
+    ["subside", "v.", "平息；减弱"],
+    ["furnished flat", "phr.", "带家具的公寓"],
+    ["beggar description", "phr.", "非言语所能形容"],
+    ["mendicancy", "n.", "行乞；乞讨"],
+    ["vestibule", "n.", "门厅；前廊"],
+    ["coax", "v.", "哄；设法引出"],
+    ["appertain", "v.", "属于；与……相关"],
+    ["prosperity", "n.", "兴旺；富裕"],
+    ["contract", "v.", "收缩；缩略"],
+    ["shabby", "adj.", "破旧的；寒酸的"],
+    ["whirl", "v.", "急转；旋转"],
+    ["cascade", "n.", "瀑布；层叠下垂之物"],
+    ["don", "v.", "穿上；戴上"],
+    ["flutter", "v.", "轻快地移动；飘动"],
+    ["practised", "adj.", "熟练的；老练的"],
+    ["trip by", "phr.", "轻快地流逝"],
+    ["platinum", "n.", "铂金；白金"],
+    ["fob chain", "n.", "怀表链"],
+    ["chaste", "adj.", "简洁朴素的；纯洁的"],
+    ["immovable", "adj.", "一动不动的；无法移动的"],
+    ["setter", "n.", "塞特猎犬"],
+    ["quail", "n.", "鹌鹑"],
+    ["terrify", "v.", "使恐惧"],
+    ["laboriously", "adv.", "费力地；艰难地"],
+    ["patent", "adj.", "明显的；显而易见的"],
+    ["singed", "adj.", "被烧焦的"],
+    ["eagerly", "adv.", "急切地；热切地"],
+    ["dandy", "n./adj.", "（口语）极好的东西"],
+    ["tumble down", "phr.", "倒下；跌坐"],
+    ["magi", "n.", "（《圣经》）东方三博士；智者"],
+    ["manger", "n.", "马槽"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "03",
+  title: "The Wisdom of Walden",
+  titleCn: "《瓦尔登湖》选段",
+  author: "Henry David Thoreau, 1854",
+  level: "散文随笔 · 中高级",
+  desc: "梭罗在瓦尔登湖畔独居两年，写下关于简朴生活、清醒活着的经典思考。",
+  sentences: [
+    ["When I wrote the following pages, or rather the bulk of them, I lived alone, in the woods, a mile from any neighbor, in a house which I had built myself.",
+     "当我写下以下这些篇章——或者说是其中的大部分——我独自住在森林里，离最近的邻居一英里远，住在一座我自己盖的房子里。"],
+    ["It stood on the shore of Walden Pond, in Concord, Massachusetts, and I earned my living by the labor of my hands only.",
+     "房子就在马萨诸塞州康科德的瓦尔登湖畔，我仅靠双手的劳动谋生。"],
+    ["I lived there two years and two months. At present I am a sojourner in civilized life again.",
+     "我在那里住了两年零两个月。如今我又成了文明生活中的过客。"],
+    ["The mass of men lead lives of quiet desperation.",
+     "大多数人都过着平静的绝望生活。"],
+    ["What is called resignation is confirmed desperation.",
+     "所谓听天由命，不过是确凿无疑的绝望。"],
+    ["Our life is frittered away by detail.",
+     "我们的生活被琐碎的细节消耗掉了。"],
+    ["An honest man has hardly need to count more than his ten fingers, or in extreme cases he may add his ten toes, and lump the rest.",
+     "一个诚实的人几乎不必数超过十根手指，极端情况下再加上十根脚趾，其余的一概归堆就行。"],
+    ["Simplicity, simplicity, simplicity! I say, let your affairs be as two or three, and not a hundred or a thousand.",
+     "简单，简单，再简单！我说，让你的事务只有两三件，而不是成百上千件。"],
+    ["Instead of a million count half a dozen, and keep your accounts on your thumb-nail.",
+     "不必数以百万计，数半打就够了，把账记在你的指甲盖上。"],
+    ["I went to the woods because I wished to live deliberately, to front only the essential facts of life.",
+     "我走进森林，是因为我希望活得从容而清醒，只去面对生活最本质的事实。"],
+    ["And see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.",
+     "看看我能否学会生活要教给我的东西，免得临死时才发觉自己从未真正活过。"],
+    ["I did not wish to live what was not life, living is so dear.",
+     "我不愿过那种称不上生活的生活，因为活着是如此珍贵。"],
+    ["Nor did I wish to practise resignation, unless it was quite necessary.",
+     "我也不愿随遇而安、听天由命，除非实在别无他法。"],
+    ["I wanted to live deep and suck out all the marrow of life.",
+     "我要活得深刻，吸尽生命的全部精髓。"],
+    ["To live so sturdily and Spartan-like as to put to rout all that was not life.",
+     "要活得如此坚强刚健、如斯巴达人一般，把所有非生命的东西通通击退。"],
+    ["To cut a broad swath and shave close, to drive life into a corner, and reduce it to its lowest terms.",
+     "大刀阔斧地开辟道路，把生活逼到角落，把它简化到最基本的条件。"],
+    ["If it proved to be mean, why then to get the whole and genuine meanness of it, and publish its meanness to the world.",
+     "如果它证明是卑劣的，那就把它的卑劣彻底而真实地认识清楚，再向世人宣告它的卑劣。"],
+    ["If it were sublime, to know it by experience, and be able to give a true account of it in my next excursion.",
+     "如果它是崇高的，那就亲身去体会，好在下次出游时如实地讲述它。"],
+    ["I do not propose to write an ode to dejection, but to brag as lustily as chanticleer in the morning, standing on his roost, if only to wake my neighbors up.",
+     "我不打算写一首沮丧的颂歌，而要在清晨像公鸡一样站在栖木上高声啼叫，哪怕只是为了唤醒我的邻居。"],
+    ["Let us spend one day as deliberately as Nature, and not be thrown off the track by every nutshell and mosquito's wing that falls on the rails.",
+     "让我们像大自然那样从容不迫地度过一天，不要因为落在轨道上的每一片坚果壳和蚊子的翅膀而脱轨。"],
+    ["Time is but the stream I go a-fishing in.",
+     "时间只是我垂钓的一条溪流。"],
+    ["I drink at it; but while I drink I see the sandy bottom and detect how shallow it is.",
+     "我在其中饮水；可一边饮水，一边看见那沙质的河底，看出它是多么浅。"],
+    ["Its thin current slides away, but eternity remains.",
+     "它那浅浅的水流滑走了，而永恒依旧长存。"],
+    ["I wish to drink deeper; fish in the sky, whose bottom is pebbly with stars.",
+     "我愿饮得更深；愿在天上垂钓，那里的河底满是星辰铺成的卵石。"],
+    ["Morning is when I am awake and there is a dawn in me.",
+     "清晨，是我醒着的时候，是我心中有一个黎明的时刻。"],
+    ["Moral reform is the effort to throw off sleep.",
+     "道德的自我革新，就是努力摆脱睡眠。"],
+    ["To be awake is to be alive. I have never yet met a man who was quite awake. How could I have looked him in the face?",
+     "醒着就是活着。我还从未遇到过一个真正完全清醒的人。若遇到了，我怎能直视他的脸呢？"],
+    ["We must learn to reawaken and keep ourselves awake, not by mechanical aids, but by an infinite expectation of the dawn.",
+     "我们必须学会重新醒来、并保持清醒，不是靠机械的助力，而是靠对黎明无尽的期待。"],
+    ["I learned this, at least, by my experiment: that if one advances confidently in the direction of his dreams, and endeavors to live the life which he has imagined, he will meet with a success unexpected in common hours.",
+     "至少我的实验让我懂得：一个人若能朝着梦想的方向自信地前进，努力去过他想象中的生活，就会在平常的时光里获得意想不到的成功。"],
+    ["He will put some things behind, will pass an invisible boundary; new, universal, and more liberal laws will begin to establish themselves around and within him.",
+     "他会把一些东西抛在身后，越过一道看不见的界线；新的、普遍的、更宽广的法则将在他周围和心中确立起来。"],
+    ["Or the old laws be expanded, and interpreted in his favor in a more liberal sense, and he will live with the license of a higher order of beings.",
+     "或者旧有的法则被扩展，以更宽容的意义为他作解释，他便能以更高层次生命所享有的自由而生活。"],
+    ["In proportion as he simplifies his life, the laws of the universe will appear less complex, and solitude will not be solitude, nor poverty poverty, nor weakness weakness.",
+     "他的生活越是简朴，宇宙的法则便显得越不复杂，孤独将不再是孤独，贫穷不再是贫穷，软弱也不再是软弱。"],
+    ["If you have built castles in the air, your work need not be lost; that is where they should be. Now put the foundations under them.",
+     "如果你在空中建起了城堡，你的辛劳未必白费；它们本就该在那里。现在，且给它们筑起地基吧。"]
+  ],
+  words: [
+    ["bulk", "n.", "大部分；主体"],
+    ["sojourner", "n.", "旅居者；过客"],
+    ["desperation", "n.", "绝望；拼命"],
+    ["resignation", "n.", "听天由命；顺从"],
+    ["fritter away", "phr.", "浪费；消耗"],
+    ["lump", "v.", "把……归并在一起"],
+    ["thumb-nail", "n.", "指甲盖（比喻极小的空间）"],
+    ["deliberately", "adv.", "从容地；有意识地"],
+    ["front", "v.", "面对；正视"],
+    ["essential", "adj.", "本质的；必不可少的"],
+    ["marrow", "n.", "骨髓；精髓"],
+    ["sturdily", "adv.", "坚强地；健壮地"],
+    ["put to rout", "phr.", "击溃；使溃败"],
+    ["swath", "n.", "一刈的宽度；大片区域"],
+    ["shave close", "phr.", "刮得很近（比喻彻底、不留余地）"],
+    ["mean", "adj.", "卑微的；低劣的"],
+    ["genuine", "adj.", "真正的；真实的"],
+    ["sublime", "adj.", "崇高的；庄严的"],
+    ["excursion", "n.", "远足；游历"],
+    ["detect", "v.", "察觉；发现"],
+    ["current", "n.", "水流；潮流"],
+    ["eternity", "n.", "永恒"],
+    ["pebbly", "adj.", "多卵石的"],
+    ["dawn", "n.", "黎明；开端"],
+    ["moral reform", "phr.", "道德革新"],
+    ["infinite", "adj.", "无限的；无穷的"],
+    ["advance", "v.", "前进；推进"],
+    ["endeavor", "v.", "努力；尽力"],
+    ["liberal", "adj.", "宽宏的；自由的"],
+    ["license", "n.", "许可；自由"],
+    ["in proportion as", "phr.", "与……成比例；随着"],
+    ["solitude", "n.", "独处；孤独"],
+    ["castle in the air", "phr.", "空中楼阁；幻想"],
+    ["foundation", "n.", "地基；基础"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "04",
+  title: "Tom Sawyer Whitewashes the Fence",
+  titleCn: "《汤姆·索亚历险记》刷栅栏",
+  author: "Mark Twain, 1876",
+  level: "经典小说 · 中级",
+  desc: "被罚刷墙的汤姆，如何把苦差事变成一笔生意——马克·吐温最著名的幽默段落。",
+  sentences: [
+    ["Saturday morning was come, and all the summer world was bright and fresh, and brimming with life.",
+     "星期六早晨到了，整个夏日的世界明亮、清新，洋溢着生机。"],
+    ["There was a song in every heart; and if the heart was young the music issued at the lips.",
+     "每个人心里都有一支歌；若那颗心还年轻，歌声便从唇边流出来。"],
+    ["There was cheer in every face and a spring in every step.",
+     "每张脸上都有喜色，每一步都带着弹跳。"],
+    ["Tom appeared on the sidewalk with a bucket of whitewash and a long-handled brush.",
+     "汤姆提着一桶石灰水、拿着一把长柄刷子，出现在人行道上。"],
+    ["He surveyed the fence, and all gladness left him and a deep melancholy settled down upon his spirit.",
+     "他打量了一下那堵栅栏，所有的欢快都离他而去，一种深沉的忧郁笼罩了他的心。"],
+    ["Thirty yards of board fence nine feet high. Life to him seemed hollow, and existence but a burden.",
+     "三十码长、九英尺高的木板墙。在他眼里，生活仿佛变得空虚，活着只是负担。"],
+    ["Sighing, he dipped his brush and passed it along the topmost plank.",
+     "他叹了口气，蘸了蘸刷子，沿最上面一块木板刷过去。"],
+    ["He compared the insignificant whitewashed streak with the far-reaching continent of unwhitewashed fence, and sat down on a tree-box discouraged.",
+     "他把那条微不足道的白色刷痕与那片辽阔无边的未刷栅栏相比，便泄气地坐在一个树箱上。"],
+    ["Ben Rogers hove in sight presently—the very boy, of all boys, whose ridicule he had been dreading.",
+     "不一会儿，本·罗杰斯出现在视野里——正是所有男孩中他最怕被嘲笑的那一个。"],
+    ["Ben's gait was the hop-skip-and-jump—proof enough that his heart was light and his anticipations high.",
+     "本的步态是连蹦带跳的——这足以证明他心情轻松、期待很高。"],
+    ["He was eating an apple, and giving a long, melodious whoop at intervals.",
+     "他正吃着一个苹果，时不时拖长了嗓子发出一声悦耳的吆喝。"],
+    ["Tom went on whitewashing—paid no attention to the steamboat.",
+     "汤姆继续刷着墙——对那艘“蒸汽轮船”毫不理会。"],
+    ["Ben stared a moment and then said: \"Hi-yi! You're up a stump, ain't you!\"",
+     "本盯了一会儿，然后说：“嘿哟！你栽跟头了吧，是不是！”"],
+    ["No answer. Tom surveyed his last touch with the eye of an artist, then he gave his brush another gentle sweep.",
+     "没有回答。汤姆以艺术家的眼光端详了一下自己刚刷的那一道，然后又轻轻刷了一下。"],
+    ["Ben ranged up alongside of him. Tom's mouth watered for the apple, but he stuck to his work.",
+     "本凑到他身边。汤姆对着那苹果直咽口水，却仍专心干活。"],
+    ["\"Hello, old chap, you got to work, hey?\" Tom wheeled suddenly and said: \"Why, it's you, Ben! I warn't noticing.\"",
+     "“喂，老伙计，你得干活啦，嘿？”汤姆猛地转身说：“哟，是你呀，本！我刚才没留神。”"],
+    ["\"Say—I'm going in a-swimming, I am. Don't you wish you could? But of course you'd druther work—wouldn't you?\"",
+     "“我说——我这就去游泳。你难道不想去？不过你当然宁愿干活——对吧？”"],
+    ["Tom contemplated the boy a bit, and said: \"What do you call work?\"",
+     "汤姆打量了那男孩一会儿，说：“你管什么叫干活？”"],
+    ["\"Why, ain't that work?\"",
+     "“咦，这还不算干活？”"],
+    ["Tom resumed his whitewashing, and answered carelessly: \"Well, maybe it is, and maybe it ain't. All I know, is, it suits Tom Sawyer.\"",
+     "汤姆继续刷墙，漫不经心地答道：“唔，也许是，也许不是。我只知道，这活儿合汤姆·索亚的胃口。”"],
+    ["\"Oh come, now, you don't mean to let on that you like it?\"",
+     "“得了吧，你总不会是说你还喜欢这活儿吧？”"],
+    ["The brush continued to move.",
+     "刷子继续移动着。"],
+    ["\"Like it? Well, I don't see why I oughtn't to like it. Does a boy get a chance to whitewash a fence every day?\"",
+     "“喜欢？嗯，我看不出我为什么不该喜欢。一个男孩难道天天都有机会刷栅栏吗？”"],
+    ["That put the thing in a new light. Ben stopped nibbling his apple.",
+     "这话把事情摆到了一个新的角度。本停下了啃苹果。"],
+    ["\"Tom, let me whitewash a little.\"",
+     "“汤姆，让我刷一点儿。”"],
+    ["Tom considered, was about to consent; but he altered his mind: \"No—no—I reckon it wouldn't hardly do, Ben.\"",
+     "汤姆想了想，正要答应，却又改了主意：“不行——不行——我看这恐怕不行，本。”"],
+    ["\"You see, Aunt Polly's awful particular about this fence—right here on the street, you know.\"",
+     "“你知道，波莉姨妈对这堵栅栏讲究得不得了——就在大街上，你明白的。”"],
+    ["\"I reckon there ain't one boy in a thousand, maybe two thousand, that can do it the way it's got to be done.\"",
+     "“我猜一千个男孩里也找不出一个——也许两千个里也找不出一个——能把它刷得合乎要求。”"],
+    ["\"No—is that so? Oh come, now—lemme just try. Only just a little—I'd let you, if you was me, Tom.\"",
+     "“不会吧——真是这样？哎呀，就让我试试吧。只刷一点点——汤姆，要是你换成我，我就让你刷。”"],
+    ["\"Ben, I'd like to, honest Injun; but Aunt Polly—well, Jim wanted to do it, but she wouldn't let him; Sid wanted to do it, and she wouldn't let Sid.\"",
+     "“本，我倒是愿意，说真的；可波莉姨妈——唉，吉姆想刷，她不让；锡德想刷，她也不让锡德刷。”"],
+    ["\"Now don't you see how I'm fixed? If you tackled the fence and anything was to happen to it—\"",
+     "“你看我现在多为难？要是你动手刷，万一出了什么岔子——”"],
+    ["\"Oh, shucks, I'll be just as careful. Now lemme try. Say—I'll give you the core of my apple.\"",
+     "“噢，瞎说，我会一样小心的。让我试试吧。这样——我把苹果核给你。”"],
+    ["\"I'll take it.\"",
+     "“我收下了。”"],
+    ["And when the middle of the afternoon came, from being a poor poverty-stricken boy in the morning, Tom was literally rolling in wealth.",
+     "到了午后，汤姆已经从早上那个一贫如洗的穷小子，简直成了腰缠万贯的富翁。"],
+    ["He had had a nice, good, idle time all the while—plenty of company—and the fence had three coats of whitewash on it!",
+     "这一整天他都过得舒心、惬意、悠闲——还有那么多伙伴陪着——而栅栏已经刷上了三层石灰水！"],
+    ["He had discovered a great law of human action, without knowing it.",
+     "他在不知不觉中发现了一条人类行为的伟大法则。"],
+    ["Namely, that in order to make a man or a boy covet a thing, it is only necessary to make the thing difficult to attain.",
+     "那就是：要让一个人或一个男孩渴求某样东西，只需让那样东西难以得到就够了。"]
+  ],
+  words: [
+    ["brimming with", "phr.", "充满；洋溢"],
+    ["cheer", "n.", "欢欣；喜悦"],
+    ["whitewash", "n./v.", "石灰水；粉刷"],
+    ["survey", "v.", "审视；打量"],
+    ["melancholy", "n.", "忧郁；愁思"],
+    ["hollow", "adj.", "空洞的；虚空的"],
+    ["existence", "n.", "存在；生存"],
+    ["dip", "v.", "蘸；浸"],
+    ["plank", "n.", "木板"],
+    ["insignificant", "adj.", "微不足道的"],
+    ["streak", "n.", "条纹；一道痕迹"],
+    ["far-reaching", "adj.", "延伸很远的；影响深远的"],
+    ["discouraged", "adj.", "灰心的；气馁的"],
+    ["hove in sight", "phr.", "出现在视野中（heave 的过去式）"],
+    ["ridicule", "n.", "嘲笑；奚落"],
+    ["dread", "v.", "害怕；畏惧"],
+    ["gait", "n.", "步态；走路姿势"],
+    ["anticipation", "n.", "期待；预期"],
+    ["melodious", "adj.", "悦耳的；旋律优美的"],
+    ["whoop", "n.", "呼喊声；吆喝"],
+    ["at intervals", "phr.", "不时地；间隔地"],
+    ["stump", "n.", "树桩；（俚）困境"],
+    ["sweep", "n.", "挥动；一扫"],
+    ["range up", "phr.", "靠近；走过来"],
+    ["water", "v.", "（mouth water）流口水"],
+    ["chap", "n.", "（口语）家伙；小伙子"],
+    ["wheel", "v.", "猛地转身"],
+    ["druther", "v.", "（方言）would rather 的缩写：宁愿"],
+    ["contemplate", "v.", "打量；沉思"],
+    ["resume", "v.", "重新开始；继续"],
+    ["let on", "phr.", "假装；透露"],
+    ["nibble", "v.", "小口啃；一点一点地吃"],
+    ["consent", "v.", "同意；答应"],
+    ["particular", "adj.", "挑剔的；讲究的"],
+    ["tackle", "v.", "着手处理；对付"],
+    ["shucks", "int.", "（口语）表示轻蔑或不以为然"],
+    ["core", "n.", "果核"],
+    ["poverty-stricken", "adj.", "贫困潦倒的"],
+    ["literally", "adv.", "简直；确实地"],
+    ["covet", "v.", "贪求；渴望得到"],
+    ["attain", "v.", "达到；获得"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "05",
+  title: "The Call of the Wild — Into the North",
+  titleCn: "《野性的呼唤》选段",
+  author: "Jack London, 1903",
+  level: "经典小说 · 中高级",
+  desc: "从加州庄园的贵族犬到阿拉斯加的雪橇犬，巴克的故事写尽了生命里的强悍与回归。",
+  sentences: [
+    ["Buck did not read the newspapers, but he knew that trouble was brewing, not alone for himself, but for every tide-water dog, strong of muscle and with warm, long hair, from Puget Sound to San Diego.",
+     "巴克不看报纸，但他知道麻烦正在酝酿，而且不只是冲着他自己，而是冲着从皮吉特湾到圣迭戈每一条肌肉强壮、长着温暖长毛的沿海狗。"],
+    ["Because men, groping in the Arctic darkness, had found a yellow metal, and because steamship and transportation companies were booming the find, thousands of men were rushing into the Northland.",
+     "因为人们在北极的黑暗中摸索着，发现了一种黄色的金属；又因为轮船公司和运输公司大肆宣扬这个发现，成千上万的人正涌向北方。"],
+    ["These men wanted dogs, and the dogs they wanted were heavy dogs, with strong muscles by which to toil, and furry coats to protect them from the frost.",
+     "这些人需要狗，而他们需要的狗是体格沉重、肌肉强劲能拉车干活、毛皮厚实能御寒的狗。"],
+    ["Buck lived at a big house in the sun-kissed Santa Clara Valley. Judge Miller's place, it was called.",
+     "巴克住在阳光普照的圣克拉拉谷地的一座大房子里。那地方叫米勒法官的宅邸。"],
+    ["It stood back from the road, half hidden among the trees, through which glimpses could be caught of the wide cool veranda that ran around its four sides.",
+     "宅子离大路有一段距离，半掩在树丛中，透过枝叶能瞥见环绕四面的宽敞凉爽的走廊。"],
+    ["Buck was neither house-dog nor kennel-dog. The whole realm was his.",
+     "巴克既不是看家狗，也不是狗舍里的狗。整片领地都属于他。"],
+    ["He plunged into the swimming tank or went hunting with the Judge's sons.",
+     "他会一头扎进游泳池，或者跟法官的儿子们一起去打猎。"],
+    ["He escorted Mollie and Alice, the Judge's daughters, on long twilight or early morning rambles.",
+     "他护送法官的女儿莫莉和爱丽丝在黄昏或清晨长时间地散步。"],
+    ["On wintry nights he lay at the Judge's feet before the roaring library fire.",
+     "寒冬的夜晚，他卧在法官脚边，面对着书房里熊熊燃烧的炉火。"],
+    ["Among the terriers he stalked imperiously, and Toots and Ysabel he utterly ignored, for he was king—king over all creeping, crawling, flying things of Judge Miller's place, humans included.",
+     "在那些小猎犬中间，他威严地踱步；对图茨和伊莎贝尔他全不理会，因为他是王者——是米勒法官宅邸里一切爬行、匍匐、飞翔之物的王者，包括人在内。"],
+    ["His father, Elmo, a huge St. Bernard, had been the Judge's inseparable companion, and Buck bid fair to follow in the way of his father.",
+     "他的父亲埃尔莫是一条巨大的圣伯纳犬，曾是法官形影不离的伙伴；巴克很有希望走上父亲的路。"],
+    ["He was not so large—he weighed only one hundred and forty pounds—for his mother, Shep, had been a Scotch shepherd dog.",
+     "他没有父亲那么高大——只有一百四十磅重——因为他的母亲谢普是一条苏格兰牧羊犬。"],
+    ["Nevertheless, one hundred and forty pounds, to which was added the dignity that comes of good living and universal respect, enabled him to carry himself in right royal fashion.",
+     "不过，一百四十磅的体重，加上优裕生活和普遍敬重所带来的尊严，使他能够有一副十足的王者气派。"],
+    ["During the four years since his puppyhood he had lived the life of a sated aristocrat.",
+     "从幼犬时起这四年里，他过的是饱食终日的贵族生活。"],
+    ["He had a fine pride in himself, was ever a trifle egotistical, as country gentlemen sometimes become because of their insular situation.",
+     "他颇为自负，甚至有点自我中心，就像乡绅们有时因久居一隅而变得那样。"],
+    ["But he was not spoiled. His hunting and outdoor life had kept him lean and tough.",
+     "但他并没有被娇惯坏。打猎和户外生活使他精瘦而结实。"],
+    ["And this was the manner of dog Buck was in the fall of 1897, when the Klondike strike dragged men from all the world into the frozen North.",
+     "1897年秋天，克朗代克的发现把世界各地的人拖进冰封的北方时，巴克就是这样一条狗。"],
+    ["Buck's first day on the Dyea beach was like a nightmare.",
+     "巴克在代厄海滩上的第一天就像一场噩梦。"],
+    ["Every hour was filled with shock and surprise.",
+     "每一个小时都充满了震惊与意外。"],
+    ["He had been suddenly jerked from the heart of civilization and flung into the heart of things primordial.",
+     "他被人从文明的中心猛一下拽出来，抛进了原始事物的核心。"],
+    ["Here was neither peace, nor rest, nor a moment's safety.",
+     "这里既没有安宁，也没有休息，更没有片刻的安全。"],
+    ["All was confusion and action, and every moment life and limb were in peril.",
+     "一切都是混乱与行动，每时每刻生命和肢体都处在危险之中。"],
+    ["There was imperative need to be constantly alert, for these dogs and men were not town dogs and men.",
+     "必须时刻保持警醒，因为这些狗和人不是城里的狗和人。"],
+    ["They were savages, all of them, who knew no law but the law of club and fang.",
+     "他们都是野蛮人，除了棍棒与獠牙的法则，不知有别的法律。"],
+    ["That was the lesson: a man with a club was a lawgiver, a master to be obeyed, though not necessarily conciliated.",
+     "这就是那堂课：手持棍棒的人就是立法者，是必须服从的主人，虽然不必去讨好他。"],
+    ["He was beaten (he knew that); but he was not broken.",
+     "他被打了（这一点他知道）；但他并没有被打垮。"],
+    ["The salient thing of this other world seemed fear.",
+     "这个陌生的世界里最突出的东西，似乎是恐惧。"],
+    ["And not so much the fear of the club as the fear of the wild, of the unknown, of the primitive in himself that was waking up.",
+     "与其说是对棍棒的恐惧，不如说是对荒野、对未知、对自己内部正在苏醒的原始本能的恐惧。"],
+    ["Deep in the forest a call was sounding, and as often as he heard this call, mysteriously thrilling and luring, he felt compelled to turn his back upon the fire and the beaten earth around it, and to plunge into the forest.",
+     "森林深处有呼唤在响，每当他听到这呼唤——神秘、令人战栗又充满诱惑——他就感到不得不背对火堆和被踩实的周围土地，投身进森林里去。"],
+    ["And when, in after years, the wild brotherhood of the North ran with him, that call was answered at last.",
+     "而到后来，北方的野性兄弟们与他一同奔跑时，那呼唤终于得到了回应。"]
+  ],
+  words: [
+    ["brew", "v.", "酝酿；（风暴等）即将来临"],
+    ["tide-water", "adj.", "沿海的；潮水区的"],
+    ["grope", "v.", "摸索；探索"],
+    ["Arctic", "adj.", "北极的"],
+    ["boom", "v.", "大力宣传；使迅速兴旺"],
+    ["toil", "v.", "苦干；辛劳"],
+    ["frost", "n.", "霜；严寒"],
+    ["veranda", "n.", "走廊；游廊"],
+    ["kennel", "n.", "狗舍"],
+    ["realm", "n.", "领域；王国"],
+    ["plunge", "v.", "跳入；猛冲"],
+    ["escort", "v.", "护送；陪同"],
+    ["twilight", "n.", "黄昏；暮色"],
+    ["ramble", "n.", "漫步；闲逛"],
+    ["roaring", "adj.", "熊熊燃烧的；轰鸣的"],
+    ["terrier", "n.", "小猎犬；梗犬"],
+    ["stalk", "v.", "昂首阔步地走"],
+    ["imperiously", "adv.", "专横地；威严地"],
+    ["creeping", "adj.", "爬行的；匍匐的"],
+    ["inseparable", "adj.", "形影不离的；不可分离的"],
+    ["bid fair to", "phr.", "有希望；很有可能"],
+    ["dignity", "n.", "尊严；庄重"],
+    ["royal fashion", "phr.", "王者风范"],
+    ["puppyhood", "n.", "幼犬时期"],
+    ["sated", "adj.", "饱食的；餍足的"],
+    ["aristocrat", "n.", "贵族"],
+    ["egotistical", "adj.", "自我中心的；自负的"],
+    ["insular", "adj.", "偏狭的；与世隔绝的"],
+    ["spoiled", "adj.", "被宠坏的"],
+    ["lean", "adj.", "瘦的；精干的"],
+    ["tough", "adj.", "结实的；坚韧的"],
+    ["strike", "n.", "（矿藏）发现；罢工"],
+    ["nightmare", "n.", "噩梦"],
+    ["jerk", "v.", "猛拉；猛拽"],
+    ["fling", "v.", "猛扔；抛"],
+    ["primordial", "adj.", "原始的；原初的"],
+    ["peril", "n.", "危险；危难"],
+    ["imperative", "adj.", "迫切必要的；强制的"],
+    ["alert", "adj.", "警觉的；机警的"],
+    ["savage", "n./adj.", "野蛮人；野蛮的"],
+    ["fang", "n.", "獠牙；尖牙"],
+    ["salient", "adj.", "显著的；突出的"],
+    ["primitive", "adj.", "原始的；本能的"],
+    ["thrilling", "adj.", "令人激动的；令人战栗的"],
+    ["lure", "v.", "引诱；诱惑"],
+    ["compel", "v.", "迫使；强迫"],
+    ["brotherhood", "n.", "兄弟情谊；团体"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "06",
+  title: "Alice Falls Down the Rabbit Hole",
+  titleCn: "《爱丽丝漫游奇境》掉进兔子洞",
+  author: "Lewis Carroll, 1865",
+  level: "经典童话 · 中级",
+  desc: "一只看怀表的白兔，一个深不见底的洞，英语儿童文学里最著名的开场。",
+  sentences: [
+    ["Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.",
+     "爱丽丝挨着姐姐坐在河岸上，无事可做，开始觉得非常厌倦。"],
+    ["Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.",
+     "她朝姐姐正在读的那本书偷看了一两次，可书里既没有图画也没有对话。"],
+    ["\"And what is the use of a book,\" thought Alice, \"without pictures or conversations?\"",
+     "“一本书如果没有图画也没有对话，”爱丽丝想，“那还有什么用呢？”"],
+    ["So she was considering in her own mind whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies.",
+     "于是她心里盘算着，编一个雏菊花环的乐趣，值不值得费劲站起来去采雏菊。"],
+    ["The hot day made her feel very sleepy and stupid.",
+     "炎热的天气让她觉得昏昏欲睡、头脑发木。"],
+    ["When suddenly a White Rabbit with pink eyes ran close by her.",
+     "就在这时，一只粉红眼睛的白兔忽然从她身边跑过。"],
+    ["There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, \"Oh dear! Oh dear! I shall be late!\"",
+     "这本来没什么大不了；听到兔子自言自语“哎呀！哎呀！我要迟到了！”，爱丽丝也没觉得有多奇怪。"],
+    ["But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet.",
+     "可当那只兔子真的从背心口袋里掏出一块表，看了看，又匆匆赶路时，爱丽丝一下子站了起来。"],
+    ["For it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it.",
+     "因为她猛然想到，自己从没见过哪只兔子有背心口袋，更没见过兔子从里面掏出表来。"],
+    ["Burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
+     "她满心好奇，追着它跑过田野，幸好正好看见它钻进树篱下一个很大的兔子洞。"],
+    ["In another moment down went Alice after it, never once considering how in the world she was to get out again.",
+     "转眼间爱丽丝也跟着跳了下去，根本没想过自己究竟要怎么再出来。"],
+    ["The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down.",
+     "兔子洞先像隧道一样笔直延伸了一段，然后忽然向下陡降。"],
+    ["So suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
+     "降得那么突然，爱丽丝还没来得及想到要停住自己，就已经往一口深井里掉下去了。"],
+    ["Either the well was very deep, or she fell very slowly, for she had plenty of time as she went down to look about her and to wonder what was going to happen next.",
+     "也许是井太深，也许是她落得太慢，因为下落时她有充足的时间四下张望，猜想接下来会发生什么。"],
+    ["First, she tried to look down and make out what she was coming to, but it was too dark to see anything.",
+     "起初她想往下看看自己要落到什么地方，但下面太黑，什么也看不见。"],
+    ["Then she looked at the sides of the well, and noticed that they were filled with cupboards and book-shelves.",
+     "于是她看井壁，发现壁上尽是碗柜和书架。"],
+    ["Here and there she saw maps and pictures hung upon pegs.",
+     "她不时看见地图和图画挂在木钉上。"],
+    ["She took down a jar from one of the shelves as she passed; it was labelled \"ORANGE MARMALADE\", but to her great disappointment it was empty.",
+     "她经过一个架子时取下一个罐子；标签上写着“橙子果酱”，可让她大失所望的是，罐子是空的。"],
+    ["\"Well!\" thought Alice to herself, \"after such a fall as this, I shall think nothing of tumbling down stairs!\"",
+     "“好吧！”爱丽丝心想，“经过这样一场跌落，从楼梯上滚下去我都不当回事了！”"],
+    ["\"How brave they'll all think me at home! Why, I wouldn't say anything about it, even if I fell off the top of the house!\"",
+     "“家里人该觉得我多勇敢啊！哼，就算我从房顶摔下去，我也一个字都不提！”"],
+    ["Down, down, down. Would the fall never come to an end?",
+     "往下，往下，往下。这坠落难道永远没有尽头吗？"],
+    ["\"I wonder how many miles I've fallen by this time?\" she said aloud.",
+     "“不知道这会儿我已经掉了多少英里了？”她大声说。"],
+    ["\"I must be getting somewhere near the centre of the earth. Let me see: that would be four thousand miles down, I think.\"",
+     "“我一定快到地心附近了。让我算算：那大概是往下四千英里吧，我想。”"],
+    ["Presently she began again. \"Dinah'll miss me very much to-night, I should think!\"",
+     "不久她又开口了：“我想黛娜今晚一定会很想我的！”"],
+    ["Dinah was the cat.",
+     "黛娜是那只猫。"],
+    ["\"I hope they'll remember her saucer of milk at tea-time. My dear Dinah! I wish you were down here with me!\"",
+     "“我希望他们吃茶点时记得给她那碟牛奶。亲爱的黛娜！我真希望你就在这下面陪着我！”"],
+    ["\"There are no mice in the air, I'm afraid, but you might catch a bat, and that's very like a mouse, you know.\"",
+     "“恐怕空中没有老鼠，不过你也许能抓到一只蝙蝠，你知道，蝙蝠长得很像老鼠。”"],
+    ["Suddenly, thump! thump! down she came upon a heap of sticks and dry leaves, and the fall was over.",
+     "忽然，砰！砰！她落到了一堆枯枝和干叶上，坠落结束了。"],
+    ["Alice was not a bit hurt, and she jumped up on to her feet in a moment.",
+     "爱丽丝一点也没伤着，立刻跳了起来。"],
+    ["She looked up, but it was all dark overhead; before her was another long passage.",
+     "她抬头看，上面漆黑一片；面前又是一条长长的通道。"],
+    ["And the White Rabbit was still in sight, hurrying down it.",
+     "而那只白兔还在视线之内，正沿着通道匆匆跑去。"],
+    ["There was not a moment to be lost: away went Alice like the wind.",
+     "一刻也不能耽搁：爱丽丝像风一样追了过去。"]
+  ],
+  words: [
+    ["bank", "n.", "河岸；堤岸"],
+    ["peep", "v.", "偷看；窥视"],
+    ["daisy-chain", "n.", "雏菊花环"],
+    ["sleepy", "adj.", "困倦的"],
+    ["remarkable", "adj.", "值得注意的；非凡的"],
+    ["out of the way", "phr.", "异常的；不寻常的"],
+    ["waistcoat", "n.", "（英）西装背心"],
+    ["start to one's feet", "phr.", "惊起；猛然站起"],
+    ["flash across one's mind", "phr.", "（念头）在脑中一闪而过"],
+    ["curiosity", "n.", "好奇心"],
+    ["fortunately", "adv.", "幸运地"],
+    ["pop down", "phr.", "突然钻进；匆匆进入"],
+    ["hedge", "n.", "树篱"],
+    ["tunnel", "n.", "隧道"],
+    ["dip", "v.", "向下倾斜；下降"],
+    ["make out", "phr.", "辨认出；看清"],
+    ["cupboard", "n.", "碗柜；橱柜"],
+    ["peg", "n.", "木钉；挂钉"],
+    ["marmalade", "n.", "橘子酱；果酱"],
+    ["disappointment", "n.", "失望"],
+    ["tumble", "v.", "翻滚；跌下"],
+    ["brave", "adj.", "勇敢的"],
+    ["aloud", "adv.", "出声地；大声地"],
+    ["saucer", "n.", "茶碟；浅碟"],
+    ["heap", "n.", "一堆"],
+    ["in a moment", "phr.", "立刻；马上"],
+    ["overhead", "adv.", "在头顶上方"],
+    ["passage", "n.", "通道；走廊"],
+    ["in sight", "phr.", "在视野内；看得见"],
+    ["like the wind", "phr.", "飞快地；像一阵风"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "07",
+  title: "Great Expectations — The Churchyard",
+  titleCn: "《远大前程》教堂墓地",
+  author: "Charles Dickens, 1861",
+  level: "经典小说 · 中高级",
+  desc: "孤儿匹普在墓地遇见逃犯，一段改变他一生的一刻。狄更斯最精彩的开场之一。",
+  sentences: [
+    ["My father's family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip.",
+     "我父亲的姓是皮里普，我的教名是菲利普，可我小时候的舌头把这两个名字念来念去，只能念成“匹普”。"],
+    ["So, I called myself Pip, and came to be called Pip.",
+     "于是我就自称匹普，别人也就叫我匹普了。"],
+    ["I give Pirrip as my father's family name, on the authority of his tombstone and my sister—Mrs. Joe Gargery, who married the blacksmith.",
+     "我之所以说父亲的姓是皮里普，依据是他的墓碑和我姐姐——嫁给铁匠的乔·葛吉瑞太太。"],
+    ["As I never saw my father or my mother, and never saw any likeness of either of them, my first fancies regarding what they were like were unreasonably derived from their tombstones.",
+     "因为我从没见过父亲，也没见过母亲，更没见过他们的画像，所以我对他们模样的最初想象，便毫无道理地来自他们的墓碑。"],
+    ["The shape of the letters on my father's gave me an odd idea that he was a square, stout, dark man, with curly black hair.",
+     "父亲墓碑上字母的形状让我产生一种古怪的念头：他是个方正、壮实、肤色深、黑头发卷曲的人。"],
+    ["Ours was the marsh country, down by the river, within, as the river wound, twenty miles of the sea.",
+     "我们那里是沼地，就在河边，顺着河蜿蜒而下，距海不到二十英里。"],
+    ["My first most vivid and broad impression of the identity of things seems to me to have been gained on a memorable raw afternoon towards evening.",
+     "我对事物面貌最初最鲜明、最宽广的印象，似乎是在一个难忘的阴冷傍晚得到的。"],
+    ["At such a time I found out for certain that this bleak place overgrown with nettles was the churchyard.",
+     "就在那时我弄明白了：这片长满荨麻的荒凉地方就是教堂墓地。"],
+    ["And that Philip Pirrip, late of this parish, and also Georgiana wife of the above, were dead and buried.",
+     "也明白了：本教区已故的菲利普·皮里普，以及他的妻子乔治安娜，都已死去、葬在这里。"],
+    ["\"Hold your noise!\" cried a terrible voice, as a man started up from among the graves at the side of the church porch.",
+     "“别作声！”一个可怕的声音喝道，一个人从教堂门廊边的坟墓丛中猛地站起。"],
+    ["\"Keep still, you little devil, or I'll cut your throat!\"",
+     "“别动，你这个小鬼，不然我就割断你的喉咙！”"],
+    ["A fearful man, all in coarse grey, with a great iron on his leg.",
+     "那是个可怕的人，一身粗灰布衣，腿上锁着一副大铁镣。"],
+    ["A man with no hat, and with broken shoes, and with an old rag tied round his head.",
+     "他没戴帽子，鞋子破烂，头上缠着一块旧布。"],
+    ["A man who had been soaked in water, and smothered in mud, and lamed by stones, and cut by flints, and stung by nettles, and torn by briars.",
+     "他浑身被水浸透，被泥浆糊满，被石头硌瘸了腿，被燧石割破，被荨麻蜇伤，被荆棘扯烂。"],
+    ["Who limped, and shivered, and glared and growled; and whose teeth chattered in his head as he seized me by the chin.",
+     "他一瘸一拐，浑身发抖，瞪着眼、低声咆哮；他一把抓住我的下巴时，牙齿在嘴里咯咯打颤。"],
+    ["\"O! Don't cut my throat, sir,\" I pleaded in terror. \"Pray don't do it, sir.\"",
+     "“噢！先生，别割我的喉咙，”我惊恐地哀求，“求您别这样，先生。”"],
+    ["\"Tell us your name!\" said the man. \"Quick!\"",
+     "“说，你叫什么名字！”那人说，“快！”"],
+    ["\"Pip, sir.\"",
+     "“匹普，先生。”"],
+    ["\"Once more,\" said the man, staring at me. \"Give it mouth!\"",
+     "“再说一遍，”那人盯着我说，“给我说出口！”"],
+    ["\"Pip. Pip, sir.\"",
+     "“匹普。匹普，先生。”"],
+    ["\"Show us where you live,\" said the man. \"Pint out the place!\"",
+     "“指给我看你住在哪儿，”那人说，“把地方指出来！”"],
+    ["I pointed to where our village lay, on the flat in-shore among the alder-trees and pollards, a mile or more from the church.",
+     "我指向我们村子的所在——在近岸的平地上，夹杂在桤木和截头树之间，离教堂一英里多。"],
+    ["The man, after looking at me for a moment, turned me upside down, and emptied my pockets.",
+     "那人看了我一会儿，把我倒提起来，掏空了我所有的口袋。"],
+    ["There was nothing in them but a piece of bread.",
+     "里面除了一块面包，什么都没有。"],
+    ["When the church came to itself—for he was so sudden and strong that he made it go head over heels before me—I was seated on a high tombstone, trembling, while he ate the bread ravenously.",
+     "等教堂恢复原样——因为他动作又猛又急，弄得整座教堂在我眼前翻了个个儿——我已经坐在一块高高的墓碑上瑟瑟发抖，而他正狼吞虎咽地吃那块面包。"],
+    ["\"You young dog,\" said the man, licking his lips, \"what fat cheeks you ha' got!\"",
+     "“你这条小狗，”那人舔着嘴唇说，“你的脸蛋儿可真够肥的！”"],
+    ["\"I wish I was a frog. Or a eel!\" I said to myself, looking at his great iron and his torn clothes.",
+     "“我真希望自己是只青蛙，或者是条鳗鱼！”我看着他腿上的大铁镣和破烂的衣裳，自言自语道。"],
+    ["\"Now then, you get me a file, and you get me wittles. You bring 'em both to me in the morning.\"",
+     "“那么，你去给我弄一把锉刀来，再给我弄点吃的。明天早上把这两样都给我带来。”"],
+    ["\"Or I'll have your heart and liver out.\"",
+     "“不然我就把你的心肝挖出来。”"],
+    ["\"If you would kindly please to let me keep upright, sir, perhaps I shouldn't be sick, and perhaps I could attend more.\"",
+     "“先生，如果您肯好心地让我站直，也许我就不会想吐，也许我能听得更明白些。”"],
+    ["He gave me a most tremendous dip and roll, so that the church jumped over its own weather-cock.",
+     "他把我猛地一掀一滚，弄得那座教堂仿佛从自己的风向标上翻了过去。"],
+    ["Then he set me down on the tombstone again, and went on in a threatening way: \"You bring me, to-morrow morning early, that file and them wittles.\"",
+     "然后他又把我放到墓碑上，用威胁的口吻继续说：“明天一大早，你把那把锉刀和那些吃的给我带来。”"],
+    ["So, I ran home as fast as I could, and the marshes seemed to rise up and follow me all the way.",
+     "于是我拼命往家跑，那一片沼地仿佛一路升起来、跟着我追。"]
+  ],
+  words: [
+    ["Christian name", "phr.", "教名；名字"],
+    ["explicit", "adj.", "清晰明确的"],
+    ["on the authority of", "phr.", "根据……的权威；以……为凭"],
+    ["likeness", "n.", "画像；相似之物"],
+    ["fancy", "n.", "想象；幻想"],
+    ["derive from", "phr.", "源自；得自"],
+    ["stout", "adj.", "粗壮的；结实的"],
+    ["curly", "adj.", "卷曲的"],
+    ["marsh", "n.", "沼泽；湿地"],
+    ["wind", "v.", "蜿蜒；曲折前行"],
+    ["vivid", "adj.", "生动的；鲜明的"],
+    ["impression", "n.", "印象；感受"],
+    ["raw", "adj.", "阴冷的；湿寒的"],
+    ["bleak", "adj.", "荒凉的；阴冷的"],
+    ["overgrown", "adj.", "长满（杂草）的"],
+    ["nettle", "n.", "荨麻"],
+    ["churchyard", "n.", "教堂墓地"],
+    ["parish", "n.", "教区"],
+    ["late", "adj.", "已故的"],
+    ["porch", "n.", "门廊"],
+    ["coarse", "adj.", "粗糙的；粗劣的"],
+    ["iron", "n.", "铁镣；脚镣"],
+    ["rag", "n.", "破布"],
+    ["soak", "v.", "浸透；浸泡"],
+    ["smother", "v.", "厚厚覆盖；使窒息"],
+    ["lame", "v.", "使跛"],
+    ["flint", "n.", "燧石"],
+    ["sting", "v.", "刺；蜇"],
+    ["briar", "n.", "荆棘；野蔷薇"],
+    ["limp", "v.", "一瘸一拐地走"],
+    ["shiver", "v.", "发抖；打颤"],
+    ["glare", "v.", "怒视；瞪眼"],
+    ["growl", "v.", "低吼；咆哮"],
+    ["chatter", "v.", "（牙齿）打颤；喋喋不休"],
+    ["plead", "v.", "恳求；哀求"],
+    ["in terror", "phr.", "惊恐地"],
+    ["pint out", "phr.", "（方言）point out：指出来"],
+    ["alder", "n.", "桤木"],
+    ["pollard", "n.", "截头树（修剪过树冠的树）"],
+    ["upside down", "adv.", "倒过来；上下颠倒"],
+    ["ravenously", "adv.", "狼吞虎咽地"],
+    ["eel", "n.", "鳗鱼"],
+    ["file", "n.", "锉刀"],
+    ["wittles", "n.", "（方言）victuals：食物"],
+    ["upright", "adj./adv.", "直立的；挺直地"],
+    ["tremendous", "adj.", "巨大的；猛烈的"],
+    ["weather-cock", "n.", "风向标"],
+    ["threatening", "adj.", "威胁的；恐吓的"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "08",
+  title: "Lincoln's Speeches",
+  titleCn: "林肯三篇演讲",
+  author: "Abraham Lincoln, 1861–1865",
+  level: "经典演讲 · 中级",
+  desc: "《葛底斯堡演说》全文，加上首任与连任就职演说中最著名的结尾。英语演讲的巅峰。",
+  sentences: [
+    ["Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+     "八十七年前，我们的先辈在这个大陆上创建了一个新国家，它孕育于自由之中，奉行人生而平等的原则。"],
+    ["Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.",
+     "现在我们正从事一场伟大的内战，考验这个国家——或任何如此孕育、如此奉行的国家——能否长久存续。"],
+    ["We are met on a great battle-field of that war.",
+     "我们在这场战争的一个伟大战场上集会。"],
+    ["We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live.",
+     "我们来把这片战场的一角奉献出来，作为那些为使国家生存而献出生命的人的安息之所。"],
+    ["It is altogether fitting and proper that we should do this.",
+     "我们这样做是完全恰当、完全应该的。"],
+    ["But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground.",
+     "然而从更广的意义上说，我们无权奉献——无权圣化——无权神化——这块土地。"],
+    ["The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract.",
+     "在这里奋斗过的勇士们，无论生死，已经把这块土地圣化了，远非我们微薄之力所能增减。"],
+    ["The world will little note, nor long remember what we say here, but it can never forget what they did here.",
+     "世人不会留意、也不会长久记住我们在此所说的话，却永远不会忘记他们在此所做的一切。"],
+    ["It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced.",
+     "倒是我们这些活着的人，应当在此献身于他们如此高尚地推进至今、却尚未完成的事业。"],
+    ["It is rather for us to be here dedicated to the great task remaining before us.",
+     "倒是我们应当在此献身于仍摆在我们面前的伟大任务。"],
+    ["That from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion.",
+     "那就是：从这些光荣的死者身上汲取更多的忠诚，献身于他们为之付出全部忠诚的事业。"],
+    ["That we here highly resolve that these dead shall not have died in vain.",
+     "那就是：我们在此下定决心，决不让这些死者白白牺牲。"],
+    ["That this nation, under God, shall have a new birth of freedom.",
+     "那就是：这个国家在上帝保佑之下，必将获得自由的新生。"],
+    ["And that government of the people, by the people, for the people, shall not perish from the earth.",
+     "并且：民有、民治、民享的政府，决不会从地球上消失。"],
+    ["On the occasion corresponding to this four years ago, all thoughts were anxiously directed to an impending civil war. All dreaded it—all sought to avert it.",
+     "四年前相应于此的那个时刻，所有的心思都焦虑地指向一场迫在眉睫的内战。人人都惧怕它——人人都设法避免它。"],
+    ["Neither party expected for the war the magnitude or the duration which it has already attained.",
+     "双方都没有料到这场战争会达到如今这样的规模，延续如今这样长久。"],
+    ["Both read the same Bible and pray to the same God, and each invokes His aid against the other.",
+     "双方读同一部《圣经》，向同一位上帝祈祷，却各自祈求他帮助自己对抗对方。"],
+    ["Fellow countrymen: At this second appearing to take the oath of the presidential office, there is less occasion for an extended address than there was at the first.",
+     "同胞们：我第二次宣誓就任总统，此时比第一次更没有必要发表长篇演说。"],
+    ["With malice toward none, with charity for all, with firmness in the right as God gives us to see the right, let us strive on to finish the work we are in.",
+     "对任何人都不怀恶意，对所有人都心存宽厚，对正义坚定不移，因为上帝让我们看清了正义；让我们努力完成正在进行的事业。"],
+    ["To bind up the nation's wounds, to care for him who shall have borne the battle and for his widow and his orphan.",
+     "去包扎国家的创伤，去照顾那些承受过战火的人、他的寡妇和孤儿。"],
+    ["To do all which may achieve and cherish a just and lasting peace among ourselves and with all nations.",
+     "去做一切能够实现并珍视我国内部以及与所有国家之间公正持久和平的事。"],
+    ["I am loath to close. We are not enemies, but friends. We must not be enemies.",
+     "我不愿就此结束。我们不是敌人，而是朋友。我们决不可成为敌人。"],
+    ["Though passion may have strained, it must not break our bonds of affection.",
+     "激情或许已使我们的情感紧绷，但它绝不应当扯断我们之间的情谊纽带。"],
+    ["The mystic chords of memory, stretching from every battle-field, and patriot grave, to every living heart and hearthstone, all over this broad land, will yet swell the chorus of the Union.",
+     "那神秘的记忆之弦，从每一处战场、每一座爱国者的坟墓，延伸到这片广袤土地上每一颗鲜活的心和每一座家园的炉边，必将再次高奏合众国的合唱。"],
+    ["When again touched, as surely they will be, by the better angels of our nature.",
+     "当它们再次被我们天性中更美好的天使触动时——它们一定会被触动的。"],
+    ["The dogmas of the quiet past are inadequate to the stormy present.",
+     "平静往昔的教条，不足以应对动荡的当下。"],
+    ["The occasion is piled high with difficulty, and we must rise with the occasion.",
+     "时局堆满了艰难，我们必须与时局一同奋起。"],
+    ["As our case is new, so we must think anew, and act anew.",
+     "既然我们的处境是新的，我们就必须重新思考，重新行动。"]
+  ],
+  words: [
+    ["four score", "phr.", "八十年（score = 20 年）"],
+    ["bring forth", "phr.", "产生；创立"],
+    ["conceive", "v.", "孕育；构想"],
+    ["dedicate", "v.", "奉献；献身"],
+    ["proposition", "n.", "主张；命题"],
+    ["be engaged in", "phr.", "从事于；参与"],
+    ["civil war", "n.", "内战"],
+    ["endure", "v.", "持久；存续"],
+    ["portion", "n.", "一部分"],
+    ["fitting", "adj.", "恰当的；合适的"],
+    ["consecrate", "v.", "使神圣；奉献"],
+    ["hallow", "v.", "使神圣；尊为神圣"],
+    ["add or detract", "phr.", "增添或减损"],
+    ["nobly", "adv.", "高尚地；崇高地"],
+    ["devotion", "n.", "忠诚；献身"],
+    ["the last full measure of devotion", "phr.", "最后的、全部的忠诚（即献出生命）"],
+    ["resolve", "v.", "决心；决意"],
+    ["in vain", "phr.", "徒然；白白地"],
+    ["perish", "v.", "灭亡；消亡"],
+    ["oath", "n.", "誓言；宣誓"],
+    ["malice", "n.", "恶意；怨恨"],
+    ["charity", "n.", "仁爱；宽容"],
+    ["firmness", "n.", "坚定；坚决"],
+    ["strive", "v.", "努力；奋斗"],
+    ["bind up", "phr.", "包扎；捆扎"],
+    ["widow", "n.", "寡妇"],
+    ["orphan", "n.", "孤儿"],
+    ["cherish", "v.", "珍视；珍惜"],
+    ["loath", "adj.", "不愿意的；勉强的"],
+    ["strain", "v.", "拉紧；使紧张"],
+    ["bonds of affection", "phr.", "情感纽带"],
+    ["mystic", "adj.", "神秘的；不可思议的"],
+    ["chord", "n.", "弦；和弦"],
+    ["hearthstone", "n.", "炉边石；家园"],
+    ["swell", "v.", "增强；使高涨"],
+    ["chorus", "n.", "合唱；齐声"],
+    ["dogma", "n.", "教条；信条"],
+    ["inadequate", "adj.", "不充分的；不足的"],
+    ["stormy", "adj.", "动荡的；暴风雨般的"],
+    ["anew", "adv.", "重新；再一次"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "09",
+  title: "The Story of My Life — The Word Water",
+  titleCn: "《我的一生》水井边的顿悟",
+  author: "Helen Keller, 1903",
+  level: "经典自传 · 中级",
+  desc: "又盲又聋的海伦·凯勒，在老师沙利文把“water”拼进她手心的那一刻，第一次懂得了语言。",
+  sentences: [
+    ["It is with a kind of fear that I begin to write the history of my life.", 
+     "我是带着某种畏惧的心情开始书写自己一生的。"],
+    ["I have, as it were, a superstitious hesitation in lifting the veil that clings about my childhood like a golden mist.", 
+     "可以说，我怀着一种近乎迷信的迟疑，去掀开那层像金色薄雾般笼罩着我童年的帷幕。"],
+    ["I was born on June 27, 1880, in Tuscumbia, a little town of northern Alabama.", 
+     "我于1880年6月27日出生在阿拉巴马州北部的一个小镇塔斯坎比亚。"],
+    ["The beginning of my life was simple and much like every other little life.", 
+     "我生命的开端很简单，和别的小生命没什么两样。"],
+    ["I came, I saw, I conquered, as the first baby in the family always does.", 
+     "我来了，我看见了，我征服了——就像家里第一个孩子总是如此。"],
+    ["I lived, up to the time of the illness that deprived me of my sight and hearing, in a tiny house consisting of a large square room and a small one.", 
+     "在那一场夺去我视力和听力的疾病到来之前，我住在一座小房子里，只有一大一小两个房间。"],
+    ["Then, in the dreary month of February, came the illness which closed my eyes and ears and plunged me into the unconsciousness of a new-born baby.", 
+     "后来，在阴郁的二月里，那场病来了，它封闭了我的眼睛和耳朵，把我抛入新生婴儿般的无意识状态。"],
+    ["The doctor thought I could not live. Early one morning, however, the fever left me as suddenly and mysteriously as it had come.", 
+     "医生认为我活不成了。然而一天清早，高烧来得突然、去得也神秘，忽然就退了下去。"],
+    ["I cannot remember what happened during the first months after my illness.", 
+     "我记不得病后最初几个月里发生了什么。"],
+    ["I only know that I sat in my mother's lap or clung to her dress as she went about her household duties.", 
+     "我只知道，我坐在母亲膝上，或者在她操持家务时紧紧抓住她的衣角。"],
+    ["Gradually I got used to the silence and darkness that surrounded me and forgot that it had ever been different.", 
+     "渐渐地，我习惯了围绕我的寂静和黑暗，忘了它曾经不是这样。"],
+    ["But during the first nineteen months of my life I had caught glimpses of broad, green fields, a luminous sky, trees and flowers.", 
+     "但在我生命最初的十九个月里，我曾瞥见过广阔碧绿的田野、明亮的天空、树木和花草。"],
+    ["Those brief memories remained, and the memory of them made the darkness that followed seem all the darker.", 
+     "那些短暂的记忆留存了下来，而正因为有这些记忆，随之而来的黑暗才显得更加深沉。"],
+    ["One day, I felt approaching footsteps. I stretched out my hand and someone took it.", 
+     "有一天，我感到有脚步走近。我伸出手，有人握住了它。"],
+    ["I was caught up and held close in the arms of her who had come to reveal all things to me, and, more than all things else, to love me.", 
+     "我被抱起来，紧紧搂在那人的怀里——她来向我揭示一切，而比一切更重要的是，她来爱我。"],
+    ["The morning after my teacher came she led me into her room and gave me a doll.", 
+     "老师到来的第二天早上，她把我领进她的房间，给了我一个娃娃。"],
+    ["When I had played with it a little while, Miss Sullivan slowly spelled into my hand the word \"d-o-l-l\".", 
+     "我玩了一会儿，沙利文小姐便在我手心慢慢拼出“d-o-l-l”（娃娃）这个词。"],
+    ["I was at once interested in this finger play and tried to imitate it.", 
+     "我立刻对这种手指游戏产生了兴趣，试着模仿。"],
+    ["When I finally succeeded in making the letters correctly I was flushed with childish pleasure and pride.", 
+     "当我终于能正确地拼出这些字母时，我因孩子气的快乐和自豪而满脸通红。"],
+    ["But my teacher had been with me several weeks before I understood that everything has a name.", 
+     "可是，直到老师陪伴我几周之后，我才明白万物都有名字。"],
+    ["One day, while I was playing with my new doll, Miss Sullivan put my big rag doll into my lap also, spelled \"d-o-l-l\" and tried to make me understand that \"d-o-l-l\" applied to both.", 
+     "有一天，我正在玩新娃娃，沙利文小姐又把我那个大布娃娃放到我膝上，拼出“d-o-l-l”，想让我明白这个词两者都适用。"],
+    ["Earlier in the day we had had a tussle over the words \"m-u-g\" and \"w-a-t-e-r\".", 
+     "那天早些时候，我们为“m-u-g”（杯子）和“w-a-t-e-r”（水）这两个词还较劲了一番。"],
+    ["Miss Sullivan had tried to impress it upon me that \"m-u-g\" is mug and that \"w-a-t-e-r\" is water, but I persisted in confounding the two.", 
+     "沙利文小姐想让我记住“m-u-g”是杯子、“w-a-t-e-r”是水，可我就是把两者搞混。"],
+    ["In despair she had dropped the subject for the time, only to renew it at the first opportunity.", 
+     "她无可奈何，只好暂时放下这个话题，只等一有机会再重来。"],
+    ["We walked down the path to the well-house, attracted by the fragrance of the honeysuckle with which it was covered.", 
+     "我们沿着小径走向水房，被覆盖在水房上的忍冬花香吸引过去。"],
+    ["Someone was drawing water and my teacher placed my hand under the spout.", 
+     "有人正在打水，老师把我的手放在出水口下面。"],
+    ["As the cool stream gushed over one hand she spelled into the other the word water, first slowly, then rapidly.", 
+     "清凉的水流涌过一只手掌，她就在另一只手上拼出“water”这个词，先慢后快。"],
+    ["I stood still, my whole attention fixed upon the motions of her fingers.", 
+     "我站着一动不动，全部注意力都集中在她手指的动作上。"],
+    ["Suddenly I felt a misty consciousness as of something forgotten—a thrill of returning thought.", 
+     "忽然，我朦胧地意识到某种早已遗忘的东西——一种思想回归的震颤。"],
+    ["Somehow the mystery of language was revealed to me. I knew then that \"w-a-t-e-r\" meant the wonderful cool something that was flowing over my hand.", 
+     "不知怎的，语言的奥秘向我揭示了出来。我那时明白了：“w-a-t-e-r”就是那流过手掌的、奇妙的清凉之物。"],
+    ["That living word awakened my soul, gave it light, hope, joy, set it free!", 
+     "那个活生生的词唤醒了我的灵魂，给它光明、希望、欢乐，让它获得自由！"],
+    ["I left the well-house eager to learn. Everything had a name, and each name gave birth to a new thought.", 
+     "我离开水房时急切地想学习。万物都有名字，而每一个名字都催生一个新的思想。"],
+    ["As we returned to the house every object which I touched seemed to quiver with life.", 
+     "返回屋子的一路上，我触摸到的每一样东西似乎都因生命而颤动。"],
+    ["That was because I saw everything with the strange, new sight that had come to me.", 
+     "那是因为我用一种降临到我身上的、奇特而崭新的视力看见了这一切。"]
+  ],
+  words: [
+    ["superstitious", "adj.", "迷信的；盲信的"],
+    ["hesitation", "n.", "犹豫；迟疑"],
+    ["veil", "n.", "面纱；帷幕"],
+    ["cling", "v.", "紧贴；附着"],
+    ["conquer", "v.", "征服；克服"],
+    ["deprive of", "phr.", "剥夺；使丧失"],
+    ["dreary", "adj.", "阴沉的；沉闷的"],
+    ["plunge into", "phr.", "使陷入；投入"],
+    ["unconsciousness", "n.", "无意识；昏迷"],
+    ["fever", "n.", "发烧；热病"],
+    ["mysteriously", "adv.", "神秘地；不可思议地"],
+    ["lap", "n.", "膝部；大腿"],
+    ["clung", "v.", "cling 的过去式：紧抓；依恋"],
+    ["household duties", "phr.", "家务事"],
+    ["glimpse", "n.", "一瞥；短暂感受"],
+    ["luminous", "adj.", "明亮的；发光的"],
+    ["reveal", "v.", "揭示；显露"],
+    ["imitate", "v.", "模仿；仿效"],
+    ["flush", "v.", "（脸）发红；泛红"],
+    ["rag doll", "n.", "布娃娃"],
+    ["tussle", "n.", "扭打；争执"],
+    ["impress upon", "phr.", "使铭记；强调"],
+    ["persist in", "phr.", "坚持；执意"],
+    ["confound", "v.", "使混淆；弄混"],
+    ["in despair", "phr.", "绝望地；无可奈何地"],
+    ["renew", "v.", "重新开始；恢复"],
+    ["fragrance", "n.", "芳香；香气"],
+    ["honeysuckle", "n.", "忍冬；金银花"],
+    ["draw water", "phr.", "打水；汲水"],
+    ["spout", "n.", "出水口；喷嘴"],
+    ["gush", "v.", "涌出；喷出"],
+    ["misty", "adj.", "模糊的；朦胧的"],
+    ["consciousness", "n.", "意识；知觉"],
+    ["thrill", "n.", "一阵激动；震颤"],
+    ["quiver", "v.", "颤动；抖动"]
+  ]
+});
+window.ARTICLES = window.ARTICLES || [];
+window.ARTICLES.push({
+  id: "10",
+  title: "Five Fables of Aesop",
+  titleCn: "《伊索寓言》五则",
+  author: "Aesop, 约公元前 6 世纪（英译：V. S. Vernon Jones）",
+  level: "寓言短篇 · 初级",
+  desc: "五则最短的经典寓言：狐狸与葡萄、龟兔赛跑、北风与太阳、狮子与老鼠、蚂蚁与蚱蜢。",
+  sentences: [
+    ["THE FOX AND THE GRAPES",
+     "狐狸与葡萄"],
+    ["One hot summer's day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch.",
+     "炎热的夏日，一只狐狸在果园里闲逛，来到一串葡萄前，那葡萄正要成熟，挂在一根攀在高枝上的藤上。"],
+    ["\"Just the thing to quench my thirst,\" quoth he.",
+     "“正好解我的渴。”他说。"],
+    ["Drawing back a few paces, he took a run and a jump, and just missed the bunch.",
+     "他后退几步，助跑起跳，却恰好差一点没够到那串葡萄。"],
+    ["Turning round again with a One, Two, Three, he jumped up, but with no greater success.",
+     "他又转过身，数着一、二、三再跳一次，可还是没能成功。"],
+    ["Again and again he tried after the tempting morsel, but at last had to give it up.",
+     "他一再尝试去够那诱人的美味，最后只好放弃。"],
+    ["And walked away with his nose in the air, saying: \"I am sure they are sour.\"",
+     "他昂着头走开，说：“我敢肯定它们是酸的。”"],
+    ["THE TORTOISE AND THE HARE",
+     "龟兔赛跑"],
+    ["A Hare one day ridiculed the short feet and slow pace of the Tortoise.",
+     "一天，兔子嘲笑乌龟腿短、走得慢。"],
+    ["The Tortoise replied, laughing: \"Though you be swift as the wind, I will beat you in a race.\"",
+     "乌龟笑着回答：“哪怕你疾如风，我也能在赛跑中胜过你。”"],
+    ["The Hare, believing her assertion to be simply impossible, assented to the proposal.",
+     "兔子觉得她这话根本不可能，便答应了这个提议。"],
+    ["They agreed that the Fox should choose the course and fix the goal.",
+     "他们商定由狐狸来选择路线、确定终点。"],
+    ["On the day appointed for the race the two started together.",
+     "比赛那天，两人一同出发。"],
+    ["The Tortoise never for a moment stopped, but went on with a slow but steady pace straight to the end of the course.",
+     "乌龟一刻也没停，以缓慢而稳定的步伐径直走向终点。"],
+    ["The Hare, lying down by the wayside, fell fast asleep.",
+     "兔子却在路边躺下，呼呼大睡。"],
+    ["At last waking up, and moving as fast as he could, he saw the Tortoise had reached the goal, and was comfortably dozing after her fatigue.",
+     "等他终于醒来，拼命快跑时，却看见乌龟已经到达终点，正因疲惫而舒舒服服地打盹。"],
+    ["THE NORTH WIND AND THE SUN",
+     "北风与太阳"],
+    ["The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak.",
+     "北风和太阳在争论谁更强，这时一个裹着暖斗篷的旅人走了过来。"],
+    ["They agreed that the one who first succeeded in making the traveller take his cloak off should be considered stronger than the other.",
+     "他们约定：谁先让旅人脱下斗篷，谁就算更强。"],
+    ["Then the North Wind blew as hard as he could, but the more he blew the more closely did the traveller fold his cloak around him.",
+     "于是北风拼命地吹，可他吹得越猛，旅人把斗篷裹得越紧。"],
+    ["And at last the North Wind gave up the attempt.",
+     "最后北风只好放弃了尝试。"],
+    ["Then the Sun shone out warmly, and immediately the traveller took off his cloak.",
+     "接着太阳温暖地照耀起来，旅人立刻脱下了斗篷。"],
+    ["And so the North Wind was obliged to confess that the Sun was the stronger of the two.",
+     "于是北风不得不承认，太阳才是二者中更强的那个。"],
+    ["THE LION AND THE MOUSE",
+     "狮子与老鼠"],
+    ["A Lion was awakened from sleep by a Mouse running over his face.",
+     "一只老鼠从狮子脸上跑过，把他从睡梦中弄醒了。"],
+    ["Rising up angrily, he caught him and was about to kill him, when the Mouse piteously entreated, saying: \"If you would only spare my life, I would be sure to repay your kindness.\"",
+     "狮子愤怒地起身抓住他，正要杀死他，老鼠可怜巴巴地哀求道：“只要你饶我一命，我一定报答你的恩情。”"],
+    ["The Lion laughed and let him go.", 
+     "狮子笑了，放他走了。"],
+    ["It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground.",
+     "不久之后，狮子被几个猎人捉住，他们用粗绳把他捆在地上。"],
+    ["The Mouse, recognizing his roar, came and gnawed the rope with his teeth, and set him free.",
+     "老鼠听出了他的吼声，跑来用牙齿咬断绳索，把他放开。"],
+    ["Exclaiming: \"You ridiculed the idea of my ever being able to help you; but now you know that it is possible for even a Mouse to confer benefits on a Lion.\"",
+     "他大声说：“你曾嘲笑我帮助你，这想法太可笑；如今你知道了，即使一只老鼠也能给狮子带来好处。”"],
+    ["THE ANT AND THE GRASSHOPPER",
+     "蚂蚁与蚱蜢"],
+    ["In a field one summer's day a Grasshopper was hopping about, chirping and singing to its heart's content.",
+     "夏日的一天，一只蚱蜢在田野里蹦来蹦去，尽情地鸣叫歌唱。"],
+    ["An Ant passed by, bearing along with great toil an ear of corn he was taking to the nest.",
+     "一只蚂蚁经过，费力地扛着一穗玉米，要送回巢里。"],
+    ["\"Why not come and chat with me,\" said the Grasshopper, \"instead of toiling and moiling in that way?\"",
+     "“怎么不过来跟我聊聊呢，”蚱蜢说，“何必那样辛辛苦苦地干活？”"],
+    ["\"I am helping to lay up food for the winter,\" said the Ant, \"and recommend you to do the same.\"",
+     "“我这是在为冬天储备食物，”蚂蚁说，“也劝你这么做。”"],
+    ["\"Why bother about winter?\" said the Grasshopper; \"we have got plenty of food at present.\"",
+     "“何必为冬天操心？”蚱蜢说，“眼下我们有的是食物。”"],
+    ["But the Ant went on its way and continued its toil.",
+     "可蚂蚁继续赶路，继续干活。"],
+    ["When the winter came the Grasshopper had no food, and found itself dying of hunger.",
+     "冬天来了，蚱蜢没有食物，发现自己快要饿死了。"],
+    ["While it saw the ants distributing every day corn and grain from the stores they had collected in the summer.",
+     "而他看见蚂蚁们每天从夏天收集的粮仓里分发玉米和谷粒。"],
+    ["Then the Grasshopper knew: \"It is best to prepare for the days of necessity.\"",
+     "这时蚱蜢才明白：“最好为艰难的日子早作准备。”"]
+  ],
+  words: [
+    ["stroll", "v.", "漫步；闲逛"],
+    ["orchard", "n.", "果园"],
+    ["bunch", "n.", "一串；一束"],
+    ["ripen", "v.", "成熟"],
+    ["vine", "n.", "藤；葡萄藤"],
+    ["train", "v.", "使（植物）沿支架生长；整枝"],
+    ["lofty", "adj.", "高耸的；极高的"],
+    ["quench", "v.", "解（渴）；熄灭"],
+    ["quoth", "v.", "（古）说（said）"],
+    ["tempting", "adj.", "诱人的"],
+    ["morsel", "n.", "一小口食物；少量"],
+    ["with one's nose in the air", "phr.", "高傲地；目中无人地"],
+    ["sour", "adj.", "酸的"],
+    ["ridicule", "v.", "嘲笑；讥笑"],
+    ["pace", "n.", "步速；步伐"],
+    ["swift", "adj.", "快速的；迅捷的"],
+    ["assertion", "n.", "断言；主张"],
+    ["assent to", "phr.", "同意；赞成"],
+    ["proposal", "n.", "提议；建议"],
+    ["appointed", "adj.", "约定的；指定的"],
+    ["steady", "adj.", "稳定的；匀速的"],
+    ["wayside", "n.", "路边"],
+    ["fast asleep", "phr.", "熟睡的；沉睡的"],
+    ["doze", "v.", "打盹；小睡"],
+    ["fatigue", "n.", "疲劳；疲惫"],
+    ["dispute", "v.", "争辩；争论"],
+    ["cloak", "n.", "斗篷；披风"],
+    ["fold", "v.", "折叠；裹紧"],
+    ["be obliged to", "phr.", "不得不；被迫"],
+    ["confess", "v.", "承认；坦白"],
+    ["piteously", "adv.", "可怜地；令人同情地"],
+    ["entreat", "v.", "恳求；哀求"],
+    ["spare", "v.", "饶恕；放过"],
+    ["repay", "v.", "报答；偿还"],
+    ["bind", "v.", "捆；绑"],
+    ["recognize", "v.", "辨认出；认出"],
+    ["gnaw", "v.", "啃；咬"],
+    ["confer benefits on", "phr.", "给……带来好处"],
+    ["hop", "v.", "蹦跳；单脚跳"],
+    ["chirp", "v.", "（昆虫、鸟）鸣叫"],
+    ["to one's heart's content", "phr.", "尽情地；心满意足地"],
+    ["toil", "v.", "辛苦劳作"],
+    ["lay up", "phr.", "储藏；积蓄"],
+    ["distribute", "v.", "分发；分配"],
+    ["necessity", "n.", "necessity：必需品；困窘（days of necessity 艰难时期）"]
+  ]
+});
+// 重点单词音标（英式 / DJ 音标）
+window.IPA = {
+  "acknowledged": "/əkˈnɒlɪdʒd/",
+  "in possession of": "/ɪn pəˈzeʃn əv/",
+  "be in want of": "/bi ɪn ˈwɒnt əv/",
+  "neighbourhood": "/ˈneɪbəhʊd/",
+  "rightful": "/ˈraɪtfl/",
+  "let": "/let/",
+  "chaise and four": "/ʃeɪz ənd fɔː/",
+  "take possession": "/teɪk pəˈzeʃn/",
+  "Michaelmas": "/ˈmɪklməs/",
+  "tiresome": "/ˈtaɪəsəm/",
+  "design": "/dɪˈzaɪn/",
+  "occasion": "/əˈkeɪʒn/",
+  "flatter": "/ˈflætə/",
+  "give over": "/ɡɪv ˈəʊvə/",
+  "engage for": "/ɪnˈɡeɪdʒ fɔː/",
+  "establishment": "/ɪˈstæblɪʃmənt/",
+  "scrupulous": "/ˈskruːpjələs/",
+  "hearty consent": "/ˈhɑːti kənˈsent/",
+  "chuse": "/tʃuːz/",
+  "preference": "/ˈprefrəns/",
+  "recommend": "/ˌrekəˈmend/",
+  "quickness": "/ˈkwɪknəs/",
+  "abuse": "/əˈbjuːz/",
+  "vex": "/veks/",
+  "compassion": "/kəmˈpæʃn/",
+  "nerves": "/nɜːvz/",
+  "sarcastic": "/sɑːˈkæstɪk/",
+  "reserve": "/rɪˈzɜːv/",
+  "caprice": "/kəˈpriːs/",
+  "insufficient": "/ˌɪnsəˈfɪʃnt/",
+  "pennies": "/ˈpeniz/",
+  "bulldoze": "/ˈbʊldəʊz/",
+  "imputation": "/ˌɪmpjuˈteɪʃn/",
+  "parsimony": "/ˈpɑːsɪməni/",
+  "close dealing": "/kləʊs ˈdiːlɪŋ/",
+  "flop down": "/flɒp daʊn/",
+  "howl": "/haʊl/",
+  "instigate": "/ˈɪnstɪɡeɪt/",
+  "sniffle": "/ˈsnɪfl/",
+  "predominate": "/prɪˈdɒmɪneɪt/",
+  "subside": "/səbˈsaɪd/",
+  "furnished flat": "/ˈfɜːnɪʃt flæt/",
+  "beggar description": "/ˈbeɡə dɪˈskrɪpʃn/",
+  "mendicancy": "/ˈmendɪkənsi/",
+  "vestibule": "/ˈvestɪbjuːl/",
+  "coax": "/kəʊks/",
+  "appertain": "/ˌæpəˈteɪn/",
+  "prosperity": "/prɒˈsperəti/",
+  "contract": "/kənˈtrækt/",
+  "shabby": "/ˈʃæbi/",
+  "whirl": "/wɜːl/",
+  "cascade": "/kæˈskeɪd/",
+  "don": "/dɒn/",
+  "flutter": "/ˈflʌtə/",
+  "practised": "/ˈpræktɪst/",
+  "trip by": "/trɪp baɪ/",
+  "platinum": "/ˈplætɪnəm/",
+  "fob chain": "/ˈfɒb tʃeɪn/",
+  "chaste": "/tʃeɪst/",
+  "immovable": "/ɪˈmuːvəbl/",
+  "setter": "/ˈsetə/",
+  "quail": "/kweɪl/",
+  "terrify": "/ˈterɪfaɪ/",
+  "laboriously": "/ləˈbɔːriəsli/",
+  "patent": "/ˈpeɪtnt/",
+  "singed": "/sɪndʒd/",
+  "eagerly": "/ˈiːɡəli/",
+  "dandy": "/ˈdændi/",
+  "tumble down": "/ˈtʌmbl daʊn/",
+  "magi": "/ˈmeɪdʒaɪ/",
+  "manger": "/ˈmeɪndʒə/",
+  "bulk": "/bʌlk/",
+  "sojourner": "/ˈsɒdʒənə/",
+  "desperation": "/ˌdespəˈreɪʃn/",
+  "resignation": "/ˌrezɪɡˈneɪʃn/",
+  "fritter away": "/ˈfrɪtə əˈweɪ/",
+  "lump": "/lʌmp/",
+  "thumb-nail": "/ˈθʌmneɪl/",
+  "deliberately": "/dɪˈlɪbərətli/",
+  "front": "/frʌnt/",
+  "essential": "/ɪˈsenʃl/",
+  "marrow": "/ˈmærəʊ/",
+  "sturdily": "/ˈstɜːdɪli/",
+  "put to rout": "/pʊt tə raʊt/",
+  "swath": "/swɔːθ/",
+  "shave close": "/ʃeɪv kləʊs/",
+  "mean": "/miːn/",
+  "genuine": "/ˈdʒenjuɪn/",
+  "sublime": "/səˈblaɪm/",
+  "excursion": "/ɪkˈskɜːʃn/",
+  "detect": "/dɪˈtekt/",
+  "current": "/ˈkʌrənt/",
+  "eternity": "/ɪˈtɜːnəti/",
+  "pebbly": "/ˈpebli/",
+  "dawn": "/dɔːn/",
+  "moral reform": "/ˈmɒrəl rɪˈfɔːm/",
+  "infinite": "/ˈɪnfɪnət/",
+  "advance": "/ədˈvɑːns/",
+  "endeavor": "/ɪnˈdevə/",
+  "liberal": "/ˈlɪbərəl/",
+  "license": "/ˈlaɪsns/",
+  "in proportion as": "/ɪn prəˈpɔːʃn əz/",
+  "solitude": "/ˈsɒlɪtjuːd/",
+  "castle in the air": "/ˈkɑːsl ɪn ði eə/",
+  "foundation": "/faʊnˈdeɪʃn/",
+  "brimming with": "/ˈbrɪmɪŋ wɪð/",
+  "cheer": "/tʃɪə/",
+  "whitewash": "/ˈwaɪtwɒʃ/",
+  "survey": "/səˈveɪ/",
+  "melancholy": "/ˈmelənkəli/",
+  "hollow": "/ˈhɒləʊ/",
+  "existence": "/ɪɡˈzɪstəns/",
+  "dip": "/dɪp/",
+  "plank": "/plæŋk/",
+  "insignificant": "/ˌɪnsɪɡˈnɪfɪkənt/",
+  "streak": "/striːk/",
+  "far-reaching": "/ˌfɑːˈriːtʃɪŋ/",
+  "discouraged": "/dɪsˈkʌrɪdʒd/",
+  "hove in sight": "/həʊv ɪn saɪt/",
+  "ridicule": "/ˈrɪdɪkjuːl/",
+  "dread": "/dred/",
+  "gait": "/ɡeɪt/",
+  "anticipation": "/ænˌtɪsɪˈpeɪʃn/",
+  "melodious": "/məˈləʊdiəs/",
+  "whoop": "/wuːp/",
+  "at intervals": "/ət ˈɪntəvlz/",
+  "stump": "/stʌmp/",
+  "sweep": "/swiːp/",
+  "range up": "/reɪndʒ ʌp/",
+  "water": "/ˈwɔːtə/",
+  "chap": "/tʃæp/",
+  "wheel": "/wiːl/",
+  "druther": "/ˈdrʌðə/",
+  "contemplate": "/ˈkɒntəmpleɪt/",
+  "resume": "/rɪˈzjuːm/",
+  "let on": "/let ɒn/",
+  "nibble": "/ˈnɪbl/",
+  "consent": "/kənˈsent/",
+  "particular": "/pəˈtɪkjələ/",
+  "tackle": "/ˈtækl/",
+  "shucks": "/ʃʌks/",
+  "core": "/kɔː/",
+  "poverty-stricken": "/ˈpɒvəti ˌstrɪkən/",
+  "literally": "/ˈlɪtərəli/",
+  "covet": "/ˈkʌvət/",
+  "attain": "/əˈteɪn/",
+  "brew": "/bruː/",
+  "tide-water": "/ˈtaɪd wɔːtə/",
+  "grope": "/ɡrəʊp/",
+  "Arctic": "/ˈɑːktɪk/",
+  "boom": "/buːm/",
+  "toil": "/tɔɪl/",
+  "frost": "/frɒst/",
+  "veranda": "/vəˈrændə/",
+  "kennel": "/ˈkenl/",
+  "realm": "/relm/",
+  "plunge": "/plʌndʒ/",
+  "escort": "/ɪˈskɔːt/",
+  "twilight": "/ˈtwaɪlaɪt/",
+  "ramble": "/ˈræmbl/",
+  "roaring": "/ˈrɔːrɪŋ/",
+  "terrier": "/ˈteriə/",
+  "stalk": "/stɔːk/",
+  "imperiously": "/ɪmˈpɪəriəsli/",
+  "creeping": "/ˈkriːpɪŋ/",
+  "inseparable": "/ɪnˈseprəbl/",
+  "bid fair to": "/bɪd feə tə/",
+  "dignity": "/ˈdɪɡnəti/",
+  "royal fashion": "/ˈrɔɪəl ˈfæʃn/",
+  "puppyhood": "/ˈpʌpihʊd/",
+  "sated": "/ˈseɪtɪd/",
+  "aristocrat": "/ˈærɪstəkræt/",
+  "egotistical": "/ˌiːɡəˈtɪstɪkl/",
+  "insular": "/ˈɪnsjələ/",
+  "spoiled": "/spɔɪld/",
+  "lean": "/liːn/",
+  "tough": "/tʌf/",
+  "strike": "/straɪk/",
+  "nightmare": "/ˈnaɪtmeə/",
+  "jerk": "/dʒɜːk/",
+  "fling": "/flɪŋ/",
+  "primordial": "/praɪˈmɔːdiəl/",
+  "peril": "/ˈperəl/",
+  "imperative": "/ɪmˈperətɪv/",
+  "alert": "/əˈlɜːt/",
+  "savage": "/ˈsævɪdʒ/",
+  "fang": "/fæŋ/",
+  "salient": "/ˈseɪliənt/",
+  "primitive": "/ˈprɪmətɪv/",
+  "thrilling": "/ˈθrɪlɪŋ/",
+  "lure": "/lʊə/",
+  "compel": "/kəmˈpel/",
+  "brotherhood": "/ˈbrʌðəhʊd/",
+  "bank": "/bæŋk/",
+  "peep": "/piːp/",
+  "daisy-chain": "/ˈdeɪzi tʃeɪn/",
+  "sleepy": "/ˈsliːpi/",
+  "remarkable": "/rɪˈmɑːkəbl/",
+  "out of the way": "/ˌaʊt əv ðə ˈweɪ/",
+  "waistcoat": "/ˈweɪskəʊt/",
+  "start to one's feet": "/stɑːt tə wʌnz fiːt/",
+  "flash across one's mind": "/flæʃ əˈkrɒs wʌnz maɪnd/",
+  "curiosity": "/ˌkjʊəriˈɒsəti/",
+  "fortunately": "/ˈfɔːtʃənətli/",
+  "pop down": "/pɒp daʊn/",
+  "hedge": "/hedʒ/",
+  "tunnel": "/ˈtʌnl/",
+  "make out": "/meɪk aʊt/",
+  "cupboard": "/ˈkʌbəd/",
+  "peg": "/peɡ/",
+  "marmalade": "/ˈmɑːməleɪd/",
+  "disappointment": "/ˌdɪsəˈpɔɪntmənt/",
+  "tumble": "/ˈtʌmbl/",
+  "brave": "/breɪv/",
+  "aloud": "/əˈlaʊd/",
+  "saucer": "/ˈsɔːsə/",
+  "heap": "/hiːp/",
+  "in a moment": "/ɪn ə ˈməʊmənt/",
+  "overhead": "/ˌəʊvəˈhed/",
+  "passage": "/ˈpæsɪdʒ/",
+  "in sight": "/ɪn saɪt/",
+  "like the wind": "/laɪk ðə wɪnd/",
+  "Christian name": "/ˈkrɪstʃən neɪm/",
+  "explicit": "/ɪkˈsplɪsɪt/",
+  "on the authority of": "/ɒn ði ɔːˈθɒrəti əv/",
+  "likeness": "/ˈlaɪknəs/",
+  "fancy": "/ˈfænsi/",
+  "derive from": "/dɪˈraɪv frəm/",
+  "stout": "/staʊt/",
+  "curly": "/ˈkɜːli/",
+  "marsh": "/mɑːʃ/",
+  "wind": "/waɪnd/",
+  "vivid": "/ˈvɪvɪd/",
+  "impression": "/ɪmˈpreʃn/",
+  "raw": "/rɔː/",
+  "bleak": "/bliːk/",
+  "overgrown": "/ˌəʊvəˈɡrəʊn/",
+  "nettle": "/ˈnetl/",
+  "churchyard": "/ˈtʃɜːtʃjɑːd/",
+  "parish": "/ˈpærɪʃ/",
+  "late": "/leɪt/",
+  "porch": "/pɔːtʃ/",
+  "coarse": "/kɔːs/",
+  "iron": "/ˈaɪən/",
+  "rag": "/ræɡ/",
+  "soak": "/səʊk/",
+  "smother": "/ˈsmʌðə/",
+  "lame": "/leɪm/",
+  "flint": "/flɪnt/",
+  "sting": "/stɪŋ/",
+  "briar": "/ˈbraɪə/",
+  "limp": "/lɪmp/",
+  "shiver": "/ˈʃɪvə/",
+  "glare": "/ɡleə/",
+  "growl": "/ɡraʊl/",
+  "chatter": "/ˈtʃætə/",
+  "plead": "/pliːd/",
+  "in terror": "/ɪn ˈterə/",
+  "pint out": "/paɪnt aʊt/",
+  "alder": "/ˈɔːldə/",
+  "pollard": "/ˈpɒləd/",
+  "upside down": "/ˌʌpsaɪd ˈdaʊn/",
+  "ravenously": "/ˈrævənəsli/",
+  "eel": "/iːl/",
+  "file": "/faɪl/",
+  "wittles": "/ˈwɪtlz/",
+  "upright": "/ˈʌpraɪt/",
+  "tremendous": "/trəˈmendəs/",
+  "weather-cock": "/ˈweðəkɒk/",
+  "threatening": "/ˈθretnɪŋ/",
+  "four score": "/fɔː skɔː/",
+  "bring forth": "/brɪŋ fɔːθ/",
+  "conceive": "/kənˈsiːv/",
+  "dedicate": "/ˈdedɪkeɪt/",
+  "proposition": "/ˌprɒpəˈzɪʃn/",
+  "be engaged in": "/bi ɪnˈɡeɪdʒd ɪn/",
+  "civil war": "/ˈsɪvl wɔː/",
+  "endure": "/ɪnˈdjʊə/",
+  "portion": "/ˈpɔːʃn/",
+  "fitting": "/ˈfɪtɪŋ/",
+  "consecrate": "/ˈkɒnsɪkreɪt/",
+  "hallow": "/ˈhæləʊ/",
+  "add or detract": "/æd ɔː dɪˈtrækt/",
+  "nobly": "/ˈnəʊbli/",
+  "devotion": "/dɪˈvəʊʃn/",
+  "the last full measure of devotion": "/ðə lɑːst fʊl ˈmeʒə əv dɪˈvəʊʃn/",
+  "resolve": "/rɪˈzɒlv/",
+  "in vain": "/ɪn veɪn/",
+  "perish": "/ˈperɪʃ/",
+  "oath": "/əʊθ/",
+  "malice": "/ˈmælɪs/",
+  "charity": "/ˈtʃærəti/",
+  "firmness": "/ˈfɜːmnəs/",
+  "strive": "/straɪv/",
+  "bind up": "/baɪnd ʌp/",
+  "widow": "/ˈwɪdəʊ/",
+  "orphan": "/ˈɔːfn/",
+  "cherish": "/ˈtʃerɪʃ/",
+  "loath": "/ləʊθ/",
+  "strain": "/streɪn/",
+  "bonds of affection": "/bɒndz əv əˈfekʃn/",
+  "mystic": "/ˈmɪstɪk/",
+  "chord": "/kɔːd/",
+  "hearthstone": "/ˈhɑːθstəʊn/",
+  "swell": "/swel/",
+  "chorus": "/ˈkɔːrəs/",
+  "dogma": "/ˈdɒɡmə/",
+  "inadequate": "/ɪnˈædɪkwət/",
+  "stormy": "/ˈstɔːmi/",
+  "anew": "/əˈnjuː/",
+  "superstitious": "/ˌsuːpəˈstɪʃəs/",
+  "hesitation": "/ˌhezɪˈteɪʃn/",
+  "veil": "/veɪl/",
+  "cling": "/klɪŋ/",
+  "conquer": "/ˈkɒŋkə/",
+  "deprive of": "/dɪˈpraɪv əv/",
+  "dreary": "/ˈdrɪəri/",
+  "plunge into": "/plʌndʒ ˈɪntə/",
+  "unconsciousness": "/ʌnˈkɒnʃəsnəs/",
+  "fever": "/ˈfiːvə/",
+  "mysteriously": "/mɪˈstɪəriəsli/",
+  "lap": "/læp/",
+  "clung": "/klʌŋ/",
+  "household duties": "/ˈhaʊshəʊld ˈdjuːtiz/",
+  "glimpse": "/ɡlɪmps/",
+  "luminous": "/ˈluːmɪnəs/",
+  "reveal": "/rɪˈviːl/",
+  "imitate": "/ˈɪmɪteɪt/",
+  "flush": "/flʌʃ/",
+  "rag doll": "/ræɡ dɒl/",
+  "tussle": "/ˈtʌsl/",
+  "impress upon": "/ɪmˈpres əˈpɒn/",
+  "persist in": "/pəˈsɪst ɪn/",
+  "confound": "/kənˈfaʊnd/",
+  "in despair": "/ɪn dɪˈspeə/",
+  "renew": "/rɪˈnjuː/",
+  "fragrance": "/ˈfreɪɡrəns/",
+  "honeysuckle": "/ˈhʌnisʌkl/",
+  "draw water": "/drɔː ˈwɔːtə/",
+  "spout": "/spaʊt/",
+  "gush": "/ɡʌʃ/",
+  "misty": "/ˈmɪsti/",
+  "consciousness": "/ˈkɒnʃəsnəs/",
+  "thrill": "/θrɪl/",
+  "quiver": "/ˈkwɪvə/",
+  "stroll": "/strəʊl/",
+  "orchard": "/ˈɔːtʃəd/",
+  "bunch": "/bʌntʃ/",
+  "ripen": "/ˈraɪpən/",
+  "vine": "/vaɪn/",
+  "train": "/treɪn/",
+  "lofty": "/ˈlɒfti/",
+  "quench": "/kwentʃ/",
+  "quoth": "/kwəʊθ/",
+  "tempting": "/ˈtemptɪŋ/",
+  "morsel": "/ˈmɔːsl/",
+  "with one's nose in the air": "/wɪð wʌnz nəʊz ɪn ði eə/",
+  "sour": "/ˈsaʊə/",
+  "pace": "/peɪs/",
+  "swift": "/swɪft/",
+  "assertion": "/əˈsɜːʃn/",
+  "assent to": "/əˈsent tə/",
+  "proposal": "/prəˈpəʊzl/",
+  "appointed": "/əˈpɔɪntɪd/",
+  "steady": "/ˈstedi/",
+  "wayside": "/ˈweɪsaɪd/",
+  "fast asleep": "/fɑːst əˈsliːp/",
+  "doze": "/dəʊz/",
+  "fatigue": "/fəˈtiːɡ/",
+  "dispute": "/dɪˈspjuːt/",
+  "cloak": "/kləʊk/",
+  "fold": "/fəʊld/",
+  "be obliged to": "/bi əˈblaɪdʒd tə/",
+  "confess": "/kənˈfes/",
+  "piteously": "/ˈpɪtiəsli/",
+  "entreat": "/ɪnˈtriːt/",
+  "spare": "/speə/",
+  "repay": "/rɪˈpeɪ/",
+  "bind": "/baɪnd/",
+  "recognize": "/ˈrekəɡnaɪz/",
+  "gnaw": "/nɔː/",
+  "confer benefits on": "/kənˈfɜː ˈbenɪfɪts ɒn/",
+  "hop": "/hɒp/",
+  "chirp": "/tʃɜːp/",
+  "to one's heart's content": "/tə wʌnz hɑːts kənˈtent/",
+  "lay up": "/leɪ ʌp/",
+  "distribute": "/dɪˈstrɪbjuːt/",
+  "necessity": "/nəˈsesəti/"
+};
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var ARTICLES = (window.ARTICLES || []).slice().sort(function(a,b){ return a.id < b.id ? -1 : 1; });
+  var TIMELINE = window.TIMELINE || {};
+  var store = { idx: 0, rate: 1, hideCn: false, fontSize: 20, voiceURI: "", pos: {} };
+  var state = {
+    idx: 0, article: null, sentences: [], cur: 0, lastHi: -1,
+    playing: false, token: 0, voice: null, tl: null, audioOK: false
+  };
+
+  var $ = function(s){ return document.querySelector(s); };
+  var wrap = $("#wrap"), tocEl = $("#toc");
+  var playBtn = $("#playBtn"), cnBtn = $("#cnBtn");
+  var rateSel = $("#rateSel"), voiceSel = $("#voiceSel"), hintEl = $("#voiceHint");
+  var player = $("#player"), bar = $("#playerBar"), fill = $("#pfill");
+  var track = $("#ptrack"), curEl = $("#pcur"), durEl = $("#pdur");
+
+  /* ---------- 本地存储 ---------- */
+  function loadStore(){
+    try{
+      var raw = localStorage.getItem("en-reader-v2");
+      if(raw){ var o = JSON.parse(raw); for(var k in o){ if(o[k] !== undefined) store[k] = o[k]; } }
+    }catch(e){}
+  }
+  function saveStore(){
+    try{ localStorage.setItem("en-reader-v2", JSON.stringify(store)); }catch(e){}
+  }
+
+  /* ---------- 语音（离线音频不可用时的后备） ---------- */
+  var voicesReady = false;
+  function gatherVoices(){
+    var all = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    var en = all.filter(function(v){ return /^en/i.test(v.lang); });
+    voiceSel.innerHTML = '<option value="">默认</option>';
+    en.forEach(function(v){
+      var opt = document.createElement("option");
+      opt.value = v.voiceURI;
+      opt.textContent = v.name.replace(/^Microsoft\s*/, "").replace(/\s*-\s*English.*$/i, "") + " · " + v.lang;
+      voiceSel.appendChild(opt);
+    });
+    if(store.voiceURI){
+      var found = en.filter(function(v){ return v.voiceURI === store.voiceURI; })[0];
+      if(found){ state.voice = found; voiceSel.value = found.voiceURI; }
+    }
+    if(!state.voice && en.length){
+      var prefer = en.filter(function(v){ return /Aria|Zira|Jenny|Samantha|Natural|Google US/i.test(v.name); })[0];
+      state.voice = prefer || en.filter(function(v){ return /en-US/i.test(v.lang); })[0] || en[0];
+      voiceSel.value = state.voice.voiceURI;
+    }
+    if(en.length){ voicesReady = true; }
+    updateVoiceUI();
+  }
+  function updateVoiceUI(){
+    if(state.audioOK){
+      voiceSel.disabled = true;
+      voiceSel.title = "正在使用离线音频朗读（音色固定）";
+      hintEl.hidden = true;
+    }else{
+      voiceSel.disabled = false;
+      voiceSel.title = "";
+      if(!voicesReady){
+        hintEl.hidden = false;
+        hintEl.innerHTML = "⚠️ 离线音频未找到，且系统未提供英文语音。请在 Windows「设置 › 时间和语言 › 语音」中安装英语语音包（如 Microsoft Zira / Aria）后刷新页面。";
+      }else{
+        hintEl.hidden = true;
+      }
+    }
+  }
+  if(window.speechSynthesis){
+    gatherVoices();
+    speechSynthesis.onvoiceschanged = gatherVoices;
+    var tries = 0, timer = setInterval(function(){
+      tries++; if(voicesReady || tries > 12){ clearInterval(timer); return; } gatherVoices();
+    }, 400);
+  }
+
+  function clean(t){ return t.replace(/["”“]/g, "").replace(/\s+/g, " ").trim(); }
+
+  function speakIndex(i){
+    if(!state.sentences.length) return;
+    if(i < 0) i = 0;
+    if(i >= state.sentences.length){ state.playing = false; state.token++; syncPlayBtn(); return; }
+    state.cur = i; store.pos[state.article.id] = i; saveStore();
+    highlight(i, true);
+    var myToken = ++state.token;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(clean(state.sentences[i]));
+    u.lang = (state.voice && state.voice.lang) || "en-US";
+    if(state.voice) u.voice = state.voice;
+    u.rate = Number(store.rate) || 1;
+    u.onend = function(){ if(myToken !== state.token) return; if(!state.playing) return; speakIndex(i+1); };
+    u.onerror = function(ev){
+      if(myToken !== state.token) return;
+      if(ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      state.playing = false; syncPlayBtn();
+    };
+    setTimeout(function(){ if(myToken === state.token){ try{ speechSynthesis.speak(u); }catch(e){} } }, 40);
+  }
+
+  /* ---------- 音频 ---------- */
+  function fmtTime(t){
+    if(!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function loadAudio(id){
+    state.tl = TIMELINE[id] || null;
+    state.audioOK = false;
+    state.lastHi = -1;
+    bar.hidden = true;
+    fill.style.width = "0%";
+    curEl.textContent = "0:00";
+    durEl.textContent = "0:00";
+    try{ player.pause(); }catch(e){}
+    if(!state.tl){ player.removeAttribute("src"); updateVoiceUI(); return; }
+    player.src = "audio/" + id + ".wav";
+    player.playbackRate = Number(store.rate) || 1;
+    try{ player.load(); }catch(e){}
+    updateVoiceUI();
+  }
+
+  player.addEventListener("loadedmetadata", function(){
+    if(!state.tl) return;
+    state.audioOK = true;
+    bar.hidden = false;
+    durEl.textContent = fmtTime(player.duration);
+    updateVoiceUI();
+  });
+  player.addEventListener("error", function(){
+    state.audioOK = false;
+    bar.hidden = true;
+    updateVoiceUI();
+  });
+  player.addEventListener("play", function(){ state.playing = true; syncPlayBtn(); });
+  player.addEventListener("pause", function(){ state.playing = false; syncPlayBtn(); });
+  player.addEventListener("ended", function(){ state.playing = false; syncPlayBtn(); });
+
+  player.addEventListener("timeupdate", function(){
+    if(!state.audioOK || !state.tl) return;
+    var t = player.currentTime, dur = player.duration || 1;
+    fill.style.width = Math.min(100, t / dur * 100) + "%";
+    curEl.textContent = fmtTime(t);
+    if(!state.playing) return;
+    var i = indexAt(t);
+    if(i >= 0 && i !== state.lastHi){
+      state.lastHi = i;
+      state.cur = i;
+      store.pos[state.article.id] = i;
+      saveStore();
+      highlight(i, true);
+    }
+  });
+
+  function indexAt(t){
+    var tl = state.tl;
+    if(!tl) return -1;
+    var lo = 0, hi = tl.length - 1, best = -1;
+    while(lo <= hi){
+      var mid = (lo + hi) >> 1;
+      if(tl[mid].s <= t){ best = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return best;
+  }
+
+  function togglePlay(){
+    if(!state.sentences.length) return;
+    if(state.audioOK){
+      if(player.paused){
+        if(player.currentTime < 0.05 && state.cur > 0 && state.tl){
+          player.currentTime = state.tl[state.cur].s + 0.02;
+        }
+        var p = player.play();
+        if(p && p.catch) p.catch(function(){});
+      }else{
+        player.pause();
+      }
+      syncPlayBtn();
+      return;
+    }
+    // 后备：浏览器语音
+    if(!window.speechSynthesis) return;
+    if(state.playing && speechSynthesis.paused){ speechSynthesis.resume(); syncPlayBtn(); return; }
+    if(state.playing){ speechSynthesis.pause(); syncPlayBtn(); return; }
+    state.playing = true; syncPlayBtn(); speakIndex(state.cur);
+  }
+
+  function playSentence(i){
+    if(i < 0) i = 0;
+    if(i >= state.sentences.length) i = state.sentences.length - 1;
+    state.cur = i;
+    store.pos[state.article.id] = i;
+    saveStore();
+    if(state.audioOK && state.tl){
+      player.currentTime = state.tl[i].s + 0.02;
+      var p = player.play();
+      if(p && p.catch) p.catch(function(){});
+      state.lastHi = i;
+      highlight(i, true);
+    }else{
+      state.playing = true;
+      syncPlayBtn();
+      highlight(i, true);
+      speakIndex(i);
+    }
+  }
+
+  function syncPlayBtn(){
+    var playing = state.audioOK ? !player.paused : state.playing;
+    if(playing){ playBtn.textContent = "⏸ 暂停"; return; }
+    if(state.audioOK && player.currentTime > 0.3 && !player.ended){ playBtn.textContent = "▶ 继续"; return; }
+    playBtn.textContent = "▶ 播放全篇";
+  }
+
+  /* ---------- 渲染 ---------- */
+  function highlight(i, scroll){
+    document.querySelectorAll(".s.active").forEach(function(el){ el.classList.remove("active"); });
+    var el = document.querySelector('.s[data-i="' + i + '"]');
+    if(el){
+      el.classList.add("active");
+      if(scroll) el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  function wordCount(a){
+    var n = 0; a.sentences.forEach(function(s){ n += s[0].trim().split(/\s+/).length; }); return n;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function renderArticle(idx){
+    try{ player.pause(); }catch(e){}
+    state.playing = false;
+    state.token++;
+    if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+
+    state.idx = idx;
+    store.idx = idx;
+    saveStore();
+    var a = ARTICLES[idx];
+    state.article = a;
+    state.sentences = a.sentences.map(function(s){ return s[0]; });
+
+    var html = '<div class="kicker">NO.' + a.id + " · " + a.level + "</div>";
+    html += '<h2 class="en-title">' + esc(a.title) + "</h2>";
+    html += '<h2 class="cn-title">' + esc(a.titleCn) + "</h2>";
+    html += '<div class="meta"><span>' + esc(a.author) + "</span><span>" + a.sentences.length + " 句</span><span>约 " + wordCount(a) + " 词</span></div>";
+    html += '<p class="desc">' + esc(a.desc) + "</p><div id=\"sentences\">";
+    a.sentences.forEach(function(s, i){
+      html += '<div class="s" data-i="' + i + '">'
+            +   '<div class="n">' + (i+1) + "</div>"
+            +   "<div><p class=\"en\">" + esc(s[0]) + "</p>"
+            +   '<p class="cn">' + esc(s[1]) + "</p></div></div>";
+    });
+    html += "</div>";
+    html += '<div class="vocab"><h3>重点单词 · 共 ' + a.words.length + ' 个</h3>'
+          + '<p class="tip">点击单词即可单独朗读；建议先通读一遍，再回来复习。</p><div id="words"></div></div>';
+    html += '<div class="foot">快捷键：空格 播放 / 暂停　·　← → 上一句 / 下一句　·　点击任意句子从该句开始播放<br>'
+          + '文本选自公共领域经典作品（奥斯汀、欧·亨利、梭罗、马克·吐温、杰克·伦敦、卡罗尔、狄更斯、林肯、海伦·凯勒、伊索），中译为本程序学习译文。</div>';
+
+    wrap.innerHTML = html;
+
+    var wordsBox = $("#words");
+    a.words.forEach(function(w){
+      var b = document.createElement("button");
+      b.className = "word";
+      var IPA = (function(){
+        var src = window.IPA || {}, map = {};
+        for(var k in src){ map[String(k).toLowerCase()] = src[k]; }
+        return map;
+      })();
+      var ipa = IPA[String(w[0]).toLowerCase().trim()] || "";
+      b.innerHTML = '<span class="w">' + esc(w[0]) + "</span>"
+                  + (ipa ? '<span class="ipa">' + esc(ipa) + "</span>" : "")
+                  + '<span class="cn"><span class="pos">' + esc(w[1]) + "</span>" + esc(w[2]) + "</span>";
+      b.addEventListener("click", function(){ playWord(w[0]); });
+      wordsBox.appendChild(b);
+    });
+
+    document.querySelectorAll(".s").forEach(function(el){
+      el.addEventListener("click", function(){
+        playSentence(Number(el.getAttribute("data-i")));
+      });
+    });
+
+    state.cur = store.pos[a.id] || 0;
+    if(state.cur >= a.sentences.length) state.cur = 0;
+    if(state.cur > 0) highlight(state.cur, false);
+
+    loadAudio(a.id);
+    syncPlayBtn();
+    markToc();
+    document.title = a.title + " · 英文精读";
+    if(window.innerWidth <= 860){ window.scrollTo({top:0}); }
+    else { document.querySelector("main").scrollTop = 0; }
+  }
+
+  var WORD = window.WORDAUDIO || {};
+  var wordAudio = new Audio();
+
+  function playWord(word){
+    var key = String(word).toLowerCase().trim();
+    var id = WORD[key];
+    if(id){
+      try{ player.pause(); }catch(e){}
+      wordAudio.src = "audio/words/" + id + ".wav";
+      wordAudio.currentTime = 0;
+      var p = wordAudio.play();
+      if(p && p.catch) p.catch(function(){});
+      return;
+    }
+    speakWord(word);
+  }
+
+  function speakWord(word){
+    if(!window.speechSynthesis) return;
+    state.token++;
+    if(state.audioOK){ try{ player.pause(); }catch(e){} } else { state.playing = false; }
+    syncPlayBtn();
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(clean(word));
+    u.lang = (state.voice && state.voice.lang) || "en-US";
+    if(state.voice) u.voice = state.voice;
+    u.rate = 0.85;
+    setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 40);
+  }
+
+  /* ---------- 目录 ---------- */
+  function buildToc(){
+    tocEl.innerHTML = "";
+    ARTICLES.forEach(function(a, i){
+      var li = document.createElement("li");
+      li.setAttribute("data-idx", i);
+      li.innerHTML = '<span class="num">' + a.id + " · " + a.level + '</span><span class="t">' + esc(a.titleCn) + "</span>";
+      li.addEventListener("click", function(){
+        renderArticle(i);
+        if(window.innerWidth <= 860){ document.querySelector("main").scrollIntoView({behavior:"smooth"}); }
+      });
+      tocEl.appendChild(li);
+    });
+  }
+  function markToc(){
+    tocEl.querySelectorAll("li").forEach(function(li){
+      li.classList.toggle("active", Number(li.getAttribute("data-idx")) === state.idx);
+    });
+  }
+
+  /* ---------- 工具栏 ---------- */
+  playBtn.addEventListener("click", togglePlay);
+  $("#prevBtn").addEventListener("click", function(){ playSentence(state.cur - 1); });
+  $("#nextBtn").addEventListener("click", function(){ playSentence(state.cur + 1); });
+
+  cnBtn.addEventListener("click", function(){
+    store.hideCn = !store.hideCn;
+    document.body.classList.toggle("hide-cn", store.hideCn);
+    cnBtn.textContent = store.hideCn ? "显示中文" : "隐藏中文";
+    saveStore();
+  });
+
+  function applyFont(){
+    document.documentElement.style.setProperty("--en-size", store.fontSize + "px");
+    document.documentElement.style.setProperty("--cn-size", (store.fontSize * 0.72).toFixed(1) + "px");
+  }
+  $("#fontMinus").addEventListener("click", function(){ store.fontSize = Math.max(15, store.fontSize - 1); applyFont(); saveStore(); });
+  $("#fontPlus").addEventListener("click", function(){ store.fontSize = Math.min(30, store.fontSize + 1); applyFont(); saveStore(); });
+
+  rateSel.addEventListener("change", function(){
+    store.rate = Number(rateSel.value);
+    saveStore();
+    if(state.audioOK){ player.playbackRate = store.rate; }
+    else if(state.playing){ speakIndex(state.cur); }
+  });
+  voiceSel.addEventListener("change", function(){
+    store.voiceURI = voiceSel.value;
+    saveStore();
+    var all = speechSynthesis.getVoices();
+    state.voice = all.filter(function(v){ return v.voiceURI === voiceSel.value; })[0] || state.voice;
+    if(!state.audioOK && state.playing){ speakIndex(state.cur); }
+  });
+
+  track.addEventListener("click", function(e){
+    if(!state.audioOK || !state.tl) return;
+    var r = track.getBoundingClientRect();
+    var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    var t = ratio * (player.duration || 0);
+    player.currentTime = t;
+    var i = indexAt(t);
+    if(i >= 0){ state.cur = i; state.lastHi = i; highlight(i, false); }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if(e.code === "Space"){ e.preventDefault(); togglePlay(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); playSentence(state.cur + 1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); playSentence(state.cur - 1); }
+  });
+
+  window.addEventListener("beforeunload", function(){
+    try{ player.pause(); }catch(e){}
+    if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+  });
+
+  /* ---------- 启动 ---------- */
+  loadStore();
+  applyFont();
+  document.body.classList.toggle("hide-cn", store.hideCn);
+  cnBtn.textContent = store.hideCn ? "显示中文" : "隐藏中文";
+  rateSel.value = String(store.rate) || "1";
+
+  if(!ARTICLES.length){
+    wrap.innerHTML = '<p style="padding:40px 0;color:#888">没有找到文章数据，请确认 data 文件夹与 index.html 在同一目录下。</p>';
+  }else{
+    buildToc();
+    renderArticle(Math.min(store.idx || 0, ARTICLES.length - 1));
+  }
+})();
+</script>
+</body>
+</html>

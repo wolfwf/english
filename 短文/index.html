@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文经典短文精读 · 10 篇</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#22201d;
+    --ink-soft:#5c574f;
+    --line:#e6e1d8;
+    --brand:#1f5f56;
+    --brand-soft:#e8f1ee;
+    --accent:#b96a34;
+    --en-size:20px;
+    --cn-size:14.5px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:grid;
+    grid-template-columns:288px 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- 侧栏 ---------- */
+  aside{
+    background:#1c2422;
+    color:#e9eee9;
+    padding:26px 18px 120px;
+    height:100vh;
+    position:sticky;top:0;
+    overflow-y:auto;
+  }
+  aside h1{font-size:17px;letter-spacing:.14em;margin:0 0 6px;font-weight:600;}
+  aside .sub{font-size:12px;color:#8fa39c;margin:0 0 22px;line-height:1.6;}
+  #toc{list-style:none;margin:0;padding:0;}
+  #toc li{
+    padding:10px 12px;border-radius:9px;cursor:pointer;margin-bottom:6px;
+    border:1px solid transparent;transition:.16s;
+  }
+  #toc li:hover{background:rgba(255,255,255,.06);}
+  #toc li.active{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);}
+  #toc .num{font-size:11px;color:#7f948d;letter-spacing:.1em;}
+  #toc .t{display:block;font-size:13.5px;line-height:1.45;margin-top:3px;color:#eef2ef;}
+
+  /* ---------- 主区 ---------- */
+  main{min-width:0;height:100vh;overflow-y:auto;}
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,244,239,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:12px 28px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  button{font-family:inherit;cursor:pointer;}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:9px;padding:8px 13px;font-size:13px;transition:.15s;
+  }
+  .btn:hover{border-color:#cfc8bc;background:#fdfcfa;}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;min-width:106px;font-weight:600;}
+  .btn.primary:hover{background:#19504a;}
+  .btn.icon{padding:8px 11px;font-size:14px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .spacer{flex:1;}
+  .field{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);}
+  select{
+    font-family:inherit;font-size:12.5px;padding:7px 8px;
+    border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:180px;
+  }
+  .hint{
+    margin:14px 28px 0;padding:10px 14px;border-radius:10px;
+    background:#fff6e6;border:1px solid #f0d9b0;color:#7a5520;font-size:12.5px;line-height:1.7;
+  }
+  .hint[hidden]{display:none;}
+
+  /* ---------- 文章 ---------- */
+  .wrap{max-width:800px;margin:0 auto;padding:34px 28px 140px;}
+  .kicker{font-size:11.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:14px;}
+  h2.en-title{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:31px;line-height:1.25;margin:0 0 8px;font-weight:600;letter-spacing:-.01em;
+  }
+  h2.cn-title{font-size:16px;color:var(--ink-soft);font-weight:500;margin:0 0 14px;}
+  .meta{font-size:12.5px;color:#8b8478;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .desc{
+    font-size:14px;line-height:1.85;color:var(--ink-soft);
+    border-left:3px solid var(--brand-soft);padding:2px 0 2px 14px;margin:0 0 30px;
+  }
+
+  .s{
+    display:grid;grid-template-columns:30px 1fr;gap:10px;
+    padding:11px 12px 11px 4px;border-radius:10px;
+    border-left:3px solid transparent;cursor:pointer;
+    transition:background .15s,border-color .15s;scroll-margin-top:130px;
+  }
+  .s:hover{background:#fffdf9;}
+  .s .n{font-size:11px;color:#c0b8aa;padding-top:9px;text-align:right;font-variant-numeric:tabular-nums;}
+  .s .en{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:var(--en-size);line-height:1.75;margin:0;letter-spacing:.005em;
+  }
+  .s .cn{font-size:var(--cn-size);line-height:1.8;color:var(--ink-soft);margin:6px 0 0;letter-spacing:.01em;}
+  .s.active{background:#fdf7e8;border-left-color:var(--accent);}
+  .s.active .n{color:var(--accent);}
+  body.hide-cn .cn{display:none;}
+
+  /* ---------- 单词 ---------- */
+  .vocab{margin-top:56px;border-top:1px solid var(--line);padding-top:26px;}
+  .vocab h3{font-size:15px;margin:0 0 4px;letter-spacing:.04em;}
+  .vocab .tip{font-size:12px;color:#918a7e;margin:0 0 18px;}
+  #words{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:9px;}
+  .word{
+    text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transition:.15s;
+  }
+  .word:hover{border-color:#cdc4b5;background:#fdfbf6;transform:translateY(-1px);}
+  .word .w{font-family:Georgia,serif;font-size:15.5px;color:#173b35;font-weight:600;}
+  .word .ipa{font-family:"Lucida Sans Unicode","Charis SIL","Segoe UI",Georgia,serif;font-size:13px;color:#7d7266;letter-spacing:0;line-height:1.55;}
+  .word .pos{font-size:11px;color:var(--accent);margin-right:4px;}
+  .word .cn{font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+
+  .foot{
+    margin-top:40px;font-size:12px;color:#a29a8d;line-height:1.8;
+    border-top:1px dashed var(--line);padding-top:16px;
+  }
+
+  /* ---------- 底部播放条 ---------- */
+  .playerbar{
+    position:fixed;left:288px;right:0;bottom:0;z-index:30;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:9px 28px;display:flex;align-items:center;gap:14px;
+  }
+  .playerbar[hidden]{display:none;}
+  .ptrack{flex:1;height:5px;background:#e8e3d9;border-radius:3px;cursor:pointer;position:relative;}
+  .pfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brand);border-radius:3px;}
+  .ptime{font-size:11.5px;color:#8b8478;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  @media (max-width:860px){
+    body{grid-template-columns:1fr;}
+    aside{height:auto;position:static;padding:14px 14px 10px;}
+    aside .sub{display:none;}
+    #toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+    #toc li{min-width:172px;flex:0 0 auto;margin:0;padding:8px 10px;}
+    main{height:auto;overflow:visible;}
+    .toolbar{position:static;padding:10px 14px;}
+    .wrap{padding:20px 16px 130px;}
+    h2.en-title{font-size:24px;}
+    .s{grid-template-columns:22px 1fr;}
+    .playerbar{left:0;padding:8px 14px;gap:10px;}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>ENGLISH READER</h1>
+  <p class="sub">10 篇英文经典<br>逐句中译 · 重点词汇 · 语音朗读</p>
+  <ul id="toc"></ul>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <button class="btn primary" id="playBtn">▶ 播放全篇</button>
+    <button class="btn icon" id="prevBtn" title="上一句 (←)">◀</button>
+    <button class="btn icon" id="nextBtn" title="下一句 (→)">▶</button>
+    <button class="btn" id="cnBtn">隐藏中文</button>
+    <button class="btn icon" id="fontMinus" title="缩小字号">A−</button>
+    <button class="btn icon" id="fontPlus" title="放大字号">A+</button>
+    <div class="spacer"></div>
+    <label class="field">语速
+      <select id="rateSel">
+        <option value="0.7">0.7× 慢</option>
+        <option value="0.85">0.85×</option>
+        <option value="1" selected>1.0× 正常</option>
+        <option value="1.15">1.15×</option>
+        <option value="1.3">1.3× 快</option>
+      </select>
+    </label>
+    <label class="field">音色
+      <select id="voiceSel"><option value="">默认</option></select>
+    </label>
+  </div>
+
+  <div class="hint" id="voiceHint" hidden></div>
+  <div class="wrap" id="wrap"></div>
+</main>
+
+<audio id="player" preload="metadata"></audio>
+<div class="playerbar" id="playerBar" hidden>
+  <span class="ptime" id="pcur">0:00</span>
+  <div class="ptrack" id="ptrack"><div class="pfill" id="pfill"></div></div>
+  <span class="ptime" id="pdur">0:00</span>
+</div>
+
+<script src="data/01.js"></script>
+<script src="data/02.js"></script>
+<script src="data/03.js"></script>
+<script src="data/04.js"></script>
+<script src="data/05.js"></script>
+<script src="data/06.js"></script>
+<script src="data/07.js"></script>
+<script src="data/08.js"></script>
+<script src="data/09.js"></script>
+<script src="data/10.js"></script>
+<script src="data/timeline.js"></script>
+<script src="data/words.js"></script>
+<script src="data/ipa.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var ARTICLES = (window.ARTICLES || []).slice().sort(function(a,b){ return a.id < b.id ? -1 : 1; });
+  var TIMELINE = window.TIMELINE || {};
+  var store = { idx: 0, rate: 1, hideCn: false, fontSize: 20, voiceURI: "", pos: {} };
+  var state = {
+    idx: 0, article: null, sentences: [], cur: 0, lastHi: -1,
+    playing: false, token: 0, voice: null, tl: null, audioOK: false
+  };
+
+  var $ = function(s){ return document.querySelector(s); };
+  var wrap = $("#wrap"), tocEl = $("#toc");
+  var playBtn = $("#playBtn"), cnBtn = $("#cnBtn");
+  var rateSel = $("#rateSel"), voiceSel = $("#voiceSel"), hintEl = $("#voiceHint");
+  var player = $("#player"), bar = $("#playerBar"), fill = $("#pfill");
+  var track = $("#ptrack"), curEl = $("#pcur"), durEl = $("#pdur");
+
+  /* ---------- 本地存储 ---------- */
+  function loadStore(){
+    try{
+      var raw = localStorage.getItem("en-reader-v2");
+      if(raw){ var o = JSON.parse(raw); for(var k in o){ if(o[k] !== undefined) store[k] = o[k]; } }
+    }catch(e){}
+  }
+  function saveStore(){
+    try{ localStorage.setItem("en-reader-v2", JSON.stringify(store)); }catch(e){}
+  }
+
+  /* ---------- 语音（离线音频不可用时的后备） ---------- */
+  var voicesReady = false;
+  function gatherVoices(){
+    var all = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    var en = all.filter(function(v){ return /^en/i.test(v.lang); });
+    voiceSel.innerHTML = '<option value="">默认</option>';
+    en.forEach(function(v){
+      var opt = document.createElement("option");
+      opt.value = v.voiceURI;
+      opt.textContent = v.name.replace(/^Microsoft\s*/, "").replace(/\s*-\s*English.*$/i, "") + " · " + v.lang;
+      voiceSel.appendChild(opt);
+    });
+    if(store.voiceURI){
+      var found = en.filter(function(v){ return v.voiceURI === store.voiceURI; })[0];
+      if(found){ state.voice = found; voiceSel.value = found.voiceURI; }
+    }
+    if(!state.voice && en.length){
+      var prefer = en.filter(function(v){ return /Aria|Zira|Jenny|Samantha|Natural|Google US/i.test(v.name); })[0];
+      state.voice = prefer || en.filter(function(v){ return /en-US/i.test(v.lang); })[0] || en[0];
+      voiceSel.value = state.voice.voiceURI;
+    }
+    if(en.length){ voicesReady = true; }
+    updateVoiceUI();
+  }
+  function updateVoiceUI(){
+    if(state.audioOK){
+      voiceSel.disabled = true;
+      voiceSel.title = "正在使用离线音频朗读（音色固定）";
+      hintEl.hidden = true;
+    }else{
+      voiceSel.disabled = false;
+      voiceSel.title = "";
+      if(!voicesReady){
+        hintEl.hidden = false;
+        hintEl.innerHTML = "⚠️ 离线音频未找到，且系统未提供英文语音。请在 Windows「设置 › 时间和语言 › 语音」中安装英语语音包（如 Microsoft Zira / Aria）后刷新页面。";
+      }else{
+        hintEl.hidden = true;
+      }
+    }
+  }
+  if(window.speechSynthesis){
+    gatherVoices();
+    speechSynthesis.onvoiceschanged = gatherVoices;
+    var tries = 0, timer = setInterval(function(){
+      tries++; if(voicesReady || tries > 12){ clearInterval(timer); return; } gatherVoices();
+    }, 400);
+  }
+
+  function clean(t){ return t.replace(/["”“]/g, "").replace(/\s+/g, " ").trim(); }
+
+  function speakIndex(i){
+    if(!state.sentences.length) return;
+    if(i < 0) i = 0;
+    if(i >= state.sentences.length){ state.playing = false; state.token++; syncPlayBtn(); return; }
+    state.cur = i; store.pos[state.article.id] = i; saveStore();
+    highlight(i, true);
+    var myToken = ++state.token;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(clean(state.sentences[i]));
+    u.lang = (state.voice && state.voice.lang) || "en-US";
+    if(state.voice) u.voice = state.voice;
+    u.rate = Number(store.rate) || 1;
+    u.onend = function(){ if(myToken !== state.token) return; if(!state.playing) return; speakIndex(i+1); };
+    u.onerror = function(ev){
+      if(myToken !== state.token) return;
+      if(ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      state.playing = false; syncPlayBtn();
+    };
+    setTimeout(function(){ if(myToken === state.token){ try{ speechSynthesis.speak(u); }catch(e){} } }, 40);
+  }
+
+  /* ---------- 音频 ---------- */
+  function fmtTime(t){
+    if(!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function loadAudio(id){
+    state.tl = TIMELINE[id] || null;
+    state.audioOK = false;
+    state.lastHi = -1;
+    bar.hidden = true;
+    fill.style.width = "0%";
+    curEl.textContent = "0:00";
+    durEl.textContent = "0:00";
+    try{ player.pause(); }catch(e){}
+    if(!state.tl){ player.removeAttribute("src"); updateVoiceUI(); return; }
+    player.src = "audio/" + id + ".wav";
+    player.playbackRate = Number(store.rate) || 1;
+    try{ player.load(); }catch(e){}
+    updateVoiceUI();
+  }
+
+  player.addEventListener("loadedmetadata", function(){
+    if(!state.tl) return;
+    state.audioOK = true;
+    bar.hidden = false;
+    durEl.textContent = fmtTime(player.duration);
+    updateVoiceUI();
+  });
+  player.addEventListener("error", function(){
+    state.audioOK = false;
+    bar.hidden = true;
+    updateVoiceUI();
+  });
+  player.addEventListener("play", function(){ state.playing = true; syncPlayBtn(); });
+  player.addEventListener("pause", function(){ state.playing = false; syncPlayBtn(); });
+  player.addEventListener("ended", function(){ state.playing = false; syncPlayBtn(); });
+
+  player.addEventListener("timeupdate", function(){
+    if(!state.audioOK || !state.tl) return;
+    var t = player.currentTime, dur = player.duration || 1;
+    fill.style.width = Math.min(100, t / dur * 100) + "%";
+    curEl.textContent = fmtTime(t);
+    if(!state.playing) return;
+    var i = indexAt(t);
+    if(i >= 0 && i !== state.lastHi){
+      state.lastHi = i;
+      state.cur = i;
+      store.pos[state.article.id] = i;
+      saveStore();
+      highlight(i, true);
+    }
+  });
+
+  function indexAt(t){
+    var tl = state.tl;
+    if(!tl) return -1;
+    var lo = 0, hi = tl.length - 1, best = -1;
+    while(lo <= hi){
+      var mid = (lo + hi) >> 1;
+      if(tl[mid].s <= t){ best = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return best;
+  }
+
+  function togglePlay(){
+    if(!state.sentences.length) return;
+    if(state.audioOK){
+      if(player.paused){
+        if(player.currentTime < 0.05 && state.cur > 0 && state.tl){
+          player.currentTime = state.tl[state.cur].s + 0.02;
+        }
+        var p = player.play();
+        if(p && p.catch) p.catch(function(){});
+      }else{
+        player.pause();
+      }
+      syncPlayBtn();
+      return;
+    }
+    // 后备：浏览器语音
+    if(!window.speechSynthesis) return;
+    if(state.playing && speechSynthesis.paused){ speechSynthesis.resume(); syncPlayBtn(); return; }
+    if(state.playing){ speechSynthesis.pause(); syncPlayBtn(); return; }
+    state.playing = true; syncPlayBtn(); speakIndex(state.cur);
+  }
+
+  function playSentence(i){
+    if(i < 0) i = 0;
+    if(i >= state.sentences.length) i = state.sentences.length - 1;
+    state.cur = i;
+    store.pos[state.article.id] = i;
+    saveStore();
+    if(state.audioOK && state.tl){
+      player.currentTime = state.tl[i].s + 0.02;
+      var p = player.play();
+      if(p && p.catch) p.catch(function(){});
+      state.lastHi = i;
+      highlight(i, true);
+    }else{
+      state.playing = true;
+      syncPlayBtn();
+      highlight(i, true);
+      speakIndex(i);
+    }
+  }
+
+  function syncPlayBtn(){
+    var playing = state.audioOK ? !player.paused : state.playing;
+    if(playing){ playBtn.textContent = "⏸ 暂停"; return; }
+    if(state.audioOK && player.currentTime > 0.3 && !player.ended){ playBtn.textContent = "▶ 继续"; return; }
+    playBtn.textContent = "▶ 播放全篇";
+  }
+
+  /* ---------- 渲染 ---------- */
+  function highlight(i, scroll){
+    document.querySelectorAll(".s.active").forEach(function(el){ el.classList.remove("active"); });
+    var el = document.querySelector('.s[data-i="' + i + '"]');
+    if(el){
+      el.classList.add("active");
+      if(scroll) el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  function wordCount(a){
+    var n = 0; a.sentences.forEach(function(s){ n += s[0].trim().split(/\s+/).length; }); return n;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function renderArticle(idx){
+    try{ player.pause(); }catch(e){}
+    state.playing = false;
+    state.token++;
+    if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+
+    state.idx = idx;
+    store.idx = idx;
+    saveStore();
+    var a = ARTICLES[idx];
+    state.article = a;
+    state.sentences = a.sentences.map(function(s){ return s[0]; });
+
+    var html = '<div class="kicker">NO.' + a.id + " · " + a.level + "</div>";
+    html += '<h2 class="en-title">' + esc(a.title) + "</h2>";
+    html += '<h2 class="cn-title">' + esc(a.titleCn) + "</h2>";
+    html += '<div class="meta"><span>' + esc(a.author) + "</span><span>" + a.sentences.length + " 句</span><span>约 " + wordCount(a) + " 词</span></div>";
+    html += '<p class="desc">' + esc(a.desc) + "</p><div id=\"sentences\">";
+    a.sentences.forEach(function(s, i){
+      html += '<div class="s" data-i="' + i + '">'
+            +   '<div class="n">' + (i+1) + "</div>"
+            +   "<div><p class=\"en\">" + esc(s[0]) + "</p>"
+            +   '<p class="cn">' + esc(s[1]) + "</p></div></div>";
+    });
+    html += "</div>";
+    html += '<div class="vocab"><h3>重点单词 · 共 ' + a.words.length + ' 个</h3>'
+          + '<p class="tip">点击单词即可单独朗读；建议先通读一遍，再回来复习。</p><div id="words"></div></div>';
+    html += '<div class="foot">快捷键：空格 播放 / 暂停　·　← → 上一句 / 下一句　·　点击任意句子从该句开始播放<br>'
+          + '文本选自公共领域经典作品（奥斯汀、欧·亨利、梭罗、马克·吐温、杰克·伦敦、卡罗尔、狄更斯、林肯、海伦·凯勒、伊索），中译为本程序学习译文。</div>';
+
+    wrap.innerHTML = html;
+
+    var wordsBox = $("#words");
+    a.words.forEach(function(w){
+      var b = document.createElement("button");
+      b.className = "word";
+      var IPA = (function(){
+        var src = window.IPA || {}, map = {};
+        for(var k in src){ map[String(k).toLowerCase()] = src[k]; }
+        return map;
+      })();
+      var ipa = IPA[String(w[0]).toLowerCase().trim()] || "";
+      b.innerHTML = '<span class="w">' + esc(w[0]) + "</span>"
+                  + (ipa ? '<span class="ipa">' + esc(ipa) + "</span>" : "")
+                  + '<span class="cn"><span class="pos">' + esc(w[1]) + "</span>" + esc(w[2]) + "</span>";
+      b.addEventListener("click", function(){ playWord(w[0]); });
+      wordsBox.appendChild(b);
+    });
+
+    document.querySelectorAll(".s").forEach(function(el){
+      el.addEventListener("click", function(){
+        playSentence(Number(el.getAttribute("data-i")));
+      });
+    });
+
+    state.cur = store.pos[a.id] || 0;
+    if(state.cur >= a.sentences.length) state.cur = 0;
+    if(state.cur > 0) highlight(state.cur, false);
+
+    loadAudio(a.id);
+    syncPlayBtn();
+    markToc();
+    document.title = a.title + " · 英文精读";
+    if(window.innerWidth <= 860){ window.scrollTo({top:0}); }
+    else { document.querySelector("main").scrollTop = 0; }
+  }
+
+  var WORD = window.WORDAUDIO || {};
+  var wordAudio = new Audio();
+
+  function playWord(word){
+    var key = String(word).toLowerCase().trim();
+    var id = WORD[key];
+    if(id){
+      try{ player.pause(); }catch(e){}
+      wordAudio.src = "audio/words/" + id + ".wav";
+      wordAudio.currentTime = 0;
+      var p = wordAudio.play();
+      if(p && p.catch) p.catch(function(){});
+      return;
+    }
+    speakWord(word);
+  }
+
+  function speakWord(word){
+    if(!window.speechSynthesis) return;
+    state.token++;
+    if(state.audioOK){ try{ player.pause(); }catch(e){} } else { state.playing = false; }
+    syncPlayBtn();
+    try{ speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(clean(word));
+    u.lang = (state.voice && state.voice.lang) || "en-US";
+    if(state.voice) u.voice = state.voice;
+    u.rate = 0.85;
+    setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 40);
+  }
+
+  /* ---------- 目录 ---------- */
+  function buildToc(){
+    tocEl.innerHTML = "";
+    ARTICLES.forEach(function(a, i){
+      var li = document.createElement("li");
+      li.setAttribute("data-idx", i);
+      li.innerHTML = '<span class="num">' + a.id + " · " + a.level + '</span><span class="t">' + esc(a.titleCn) + "</span>";
+      li.addEventListener("click", function(){
+        renderArticle(i);
+        if(window.innerWidth <= 860){ document.querySelector("main").scrollIntoView({behavior:"smooth"}); }
+      });
+      tocEl.appendChild(li);
+    });
+  }
+  function markToc(){
+    tocEl.querySelectorAll("li").forEach(function(li){
+      li.classList.toggle("active", Number(li.getAttribute("data-idx")) === state.idx);
+    });
+  }
+
+  /* ---------- 工具栏 ---------- */
+  playBtn.addEventListener("click", togglePlay);
+  $("#prevBtn").addEventListener("click", function(){ playSentence(state.cur - 1); });
+  $("#nextBtn").addEventListener("click", function(){ playSentence(state.cur + 1); });
+
+  cnBtn.addEventListener("click", function(){
+    store.hideCn = !store.hideCn;
+    document.body.classList.toggle("hide-cn", store.hideCn);
+    cnBtn.textContent = store.hideCn ? "显示中文" : "隐藏中文";
+    saveStore();
+  });
+
+  function applyFont(){
+    document.documentElement.style.setProperty("--en-size", store.fontSize + "px");
+    document.documentElement.style.setProperty("--cn-size", (store.fontSize * 0.72).toFixed(1) + "px");
+  }
+  $("#fontMinus").addEventListener("click", function(){ store.fontSize = Math.max(15, store.fontSize - 1); applyFont(); saveStore(); });
+  $("#fontPlus").addEventListener("click", function(){ store.fontSize = Math.min(30, store.fontSize + 1); applyFont(); saveStore(); });
+
+  rateSel.addEventListener("change", function(){
+    store.rate = Number(rateSel.value);
+    saveStore();
+    if(state.audioOK){ player.playbackRate = store.rate; }
+    else if(state.playing){ speakIndex(state.cur); }
+  });
+  voiceSel.addEventListener("change", function(){
+    store.voiceURI = voiceSel.value;
+    saveStore();
+    var all = speechSynthesis.getVoices();
+    state.voice = all.filter(function(v){ return v.voiceURI === voiceSel.value; })[0] || state.voice;
+    if(!state.audioOK && state.playing){ speakIndex(state.cur); }
+  });
+
+  track.addEventListener("click", function(e){
+    if(!state.audioOK || !state.tl) return;
+    var r = track.getBoundingClientRect();
+    var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    var t = ratio * (player.duration || 0);
+    player.currentTime = t;
+    var i = indexAt(t);
+    if(i >= 0){ state.cur = i; state.lastHi = i; highlight(i, false); }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if(e.code === "Space"){ e.preventDefault(); togglePlay(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); playSentence(state.cur + 1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); playSentence(state.cur - 1); }
+  });
+
+  window.addEventListener("beforeunload", function(){
+    try{ player.pause(); }catch(e){}
+    if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+  });
+
+  /* ---------- 启动 ---------- */
+  loadStore();
+  applyFont();
+  document.body.classList.toggle("hide-cn", store.hideCn);
+  cnBtn.textContent = store.hideCn ? "显示中文" : "隐藏中文";
+  rateSel.value = String(store.rate) || "1";
+
+  if(!ARTICLES.length){
+    wrap.innerHTML = '<p style="padding:40px 0;color:#888">没有找到文章数据，请确认 data 文件夹与 index.html 在同一目录下。</p>';
+  }else{
+    buildToc();
+    renderArticle(Math.min(store.idx || 0, ARTICLES.length - 1));
+  }
+})();
+</script>
+</body>
+</html>
